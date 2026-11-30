@@ -461,7 +461,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
             {
                 id: 'supernata',
                 num: '01',
-                indexStr: '01 / 04',
+                indexStr: '01 / 05',
                 title: 'Supernata 3D',
                 subtitle: '3D parametric custom furniture studio & real-time modular configurator',
                 creator: 'Albert Rafael Sinaga (Lead Full-Stack & 3D Dev)',
@@ -478,7 +478,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
             {
                 id: 'filmfinder',
                 num: '02',
-                indexStr: '02 / 04',
+                indexStr: '02 / 05',
                 title: 'Film Finder',
                 subtitle: 'A movie recommendation engine, open to shared plot themes',
                 creator: 'Albert Rafael Sinaga (Lead Engineer)',
@@ -495,7 +495,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
             {
                 id: 'fountain',
                 num: '03',
-                indexStr: '03 / 04',
+                indexStr: '03 / 05',
                 title: 'Fountain Hide',
                 subtitle: 'Artisan coffee profile, interactive reserve & guestbook experience',
                 creator: 'Albert Rafael Sinaga (Frontend Architect)',
@@ -512,7 +512,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
             {
                 id: 'suap',
                 num: '04',
-                indexStr: '04 / 04',
+                indexStr: '04 / 05',
                 title: 'SUAP. Ordering',
                 subtitle: 'Smart QR dine-in ecosystem, real-time KDS & Groq AI assistant',
                 creator: 'Albert Rafael Sinaga (Full-Stack Developer)',
@@ -525,6 +525,23 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
                 isLabArt: false,
                 demoUrl: null,
                 githubUrl: 'https://github.com/albrt789/smart-ordering'
+            },
+            {
+                id: 'zentix',
+                num: '05',
+                indexStr: '05 / 05',
+                title: 'Zentix OS',
+                subtitle: 'Virtual autonomous desktop OS & multimodal AI workstation assistant',
+                creator: 'Albert Rafael Sinaga (Lead AI & Systems Engineer)',
+                date: 'Late 2026',
+                publisher: 'Local Desktop Daemon / Python OS Core',
+                format: 'Desktop AI Operating System & HUD',
+                language: 'Python 3.12, Flask, Gemini Pro API, WebSockets',
+                desc: 'An autonomous desktop AI assistant and virtual OS powered by Google Gemini and custom multi-agent architecture. Features real-time system hardware telemetry, neural speech recognition with hands-free wake word, automated file indexing, meeting transcription, and a futuristic Quantum Core web HUD.',
+                img: 'assets/previews/zentix-showcase.jpg',
+                isLabArt: false,
+                demoUrl: null,
+                githubUrl: 'https://github.com/albrt789/zentix'
             }
         ];
 

@@ -594,17 +594,17 @@ body:not(.dark) .scanner-counter {
 .astra-table-surface {
     position: relative;
     width: 100%;
-    max-width: 1040px;
+    max-width: 1120px;
     margin: 0 auto;
     box-sizing: border-box;
-    padding: 44px 44px;
+    padding: 44px 40px;
     border-radius: 20px;
     background: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.04) 0%, transparent 75%), #151518;
     border: 1px solid var(--border);
     box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.05), 0 28px 60px rgba(0, 0, 0, 0.35);
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 44px 38px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 40px 32px;
 }
 
 body:not(.dark) .astra-table-surface {
@@ -623,10 +623,29 @@ body:not(.dark) .astra-table-surface {
 }
 
 /* Natural organic slight tilt like books on a studio table in Astra demo */
-.astra-item[data-index="0"] { transform: rotate(-1.4deg); }
-.astra-item[data-index="1"] { transform: rotate(1.6deg) translateY(4px); }
-.astra-item[data-index="2"] { transform: rotate(1.2deg); }
-.astra-item[data-index="3"] { transform: rotate(-1.5deg) translateY(4px); }
+/* Row 1: 3 items (each spans 2 of 6 columns) */
+.astra-item[data-index="0"] {
+    grid-column: span 2;
+    transform: rotate(-1.3deg);
+}
+.astra-item[data-index="1"] {
+    grid-column: span 2;
+    transform: rotate(1.4deg) translateY(4px);
+}
+.astra-item[data-index="2"] {
+    grid-column: span 2;
+    transform: rotate(-0.9deg);
+}
+
+/* Row 2: 2 items centered (starts at col 2 and 4, each spans 2 of 6 columns) */
+.astra-item[data-index="3"] {
+    grid-column: 2 / span 2;
+    transform: rotate(1.2deg) translateY(3px);
+}
+.astra-item[data-index="4"] {
+    grid-column: 4 / span 2;
+    transform: rotate(-1.4deg) translateY(2px);
+}
 
 .astra-item:hover {
     transform: scale(1.035) translateY(-8px) rotate(0deg) !important;
@@ -1204,12 +1223,45 @@ body:not(.dark) .hint-icon {
     transform: scale(1.06);
 }
 
-/* Mobile Responsive */
+/* Astra Responsive Breakpoints */
+@media (max-width: 960px) {
+    .astra-table-surface {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px 24px;
+        padding: 32px 24px;
+    }
+
+    .astra-item[data-index="0"],
+    .astra-item[data-index="1"],
+    .astra-item[data-index="2"],
+    .astra-item[data-index="3"] {
+        grid-column: span 1;
+    }
+
+    .astra-item[data-index="4"] {
+        grid-column: 1 / -1;
+        max-width: 440px;
+        margin: 0 auto;
+        width: 100%;
+    }
+}
+
 @media (max-width: 768px) {
     .astra-table-surface {
         grid-template-columns: 1fr;
         padding: 24px 20px;
         gap: 24px;
+    }
+
+    .astra-item[data-index="0"],
+    .astra-item[data-index="1"],
+    .astra-item[data-index="2"],
+    .astra-item[data-index="3"],
+    .astra-item[data-index="4"] {
+        grid-column: auto;
+        max-width: 100%;
+        margin: 0;
+        transform: none !important;
     }
 
     .astra-modal-content {
