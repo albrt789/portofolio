@@ -461,7 +461,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
             {
                 id: 'supernata',
                 num: '01',
-                indexStr: '01 / 06',
+                indexStr: '01 / 04',
                 title: 'Supernata 3D',
                 subtitle: '3D parametric custom furniture studio & real-time modular configurator',
                 creator: 'Albert Rafael Sinaga (Lead Full-Stack & 3D Dev)',
@@ -470,7 +470,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
                 format: 'Interactive 3D Web Application',
                 language: 'PHP 8.3, Laravel 11, Three.js, Tailwind CSS',
                 desc: 'An interactive 3D parametric custom furniture studio built with Laravel 11 and Three.js. Allows clients to customize cabinet dimensions to the exact millimeter, swap Taco HPL finishes, toggle modular bays, animate door/drawer hardware, and calculate live production pricing with instant order submissions.',
-                img: 'assets/previews/furniture3d-0.jpg',
+                img: 'assets/previews/furniture3d-showcase.jpg',
                 isLabArt: false,
                 demoUrl: 'https://web-production-eff5187f.up.railway.app',
                 githubUrl: 'https://github.com/albrt789/3d'
@@ -478,7 +478,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
             {
                 id: 'filmfinder',
                 num: '02',
-                indexStr: '02 / 06',
+                indexStr: '02 / 04',
                 title: 'Film Finder',
                 subtitle: 'A movie recommendation engine, open to shared plot themes',
                 creator: 'Albert Rafael Sinaga (Lead Engineer)',
@@ -487,7 +487,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
                 format: 'Full-Stack Web Application',
                 language: 'Python 3.12, Flask, Pandas',
                 desc: 'A movie recommendation engine built with Python, Flask, and Pandas. Utilizes TF-IDF vectorization and cosine similarity to discover shared plot themes and suggest films, integrated with TMDB API and hosted on Vercel.',
-                img: 'assets/previews/filmfinder-0.jpg',
+                img: 'assets/previews/filmfinder-showcase.jpg',
                 isLabArt: false,
                 demoUrl: 'https://film-finder-navy.vercel.app/',
                 githubUrl: 'https://github.com/albrt789/film-finder'
@@ -495,7 +495,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
             {
                 id: 'fountain',
                 num: '03',
-                indexStr: '03 / 06',
+                indexStr: '03 / 04',
                 title: 'Fountain Hide',
                 subtitle: 'Artisan coffee profile, interactive reserve & guestbook experience',
                 creator: 'Albert Rafael Sinaga (Frontend Architect)',
@@ -504,7 +504,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
                 format: 'Artisan Web Platform & Reserve',
                 language: 'HTML5, CSS3, Vanilla JS',
                 desc: 'A modern, responsive company profile and landing page for Fountain Hide coffee shop in Depok. Features interactive categorized food & brew menus, customer guestbook note submissions, table reservation flows, and photo lightboxes.',
-                img: 'assets/previews/fountain-0.jpg',
+                img: 'assets/previews/fountain-showcase.jpg',
                 isLabArt: false,
                 demoUrl: 'https://fountain-olive.vercel.app/',
                 githubUrl: 'https://github.com/albrt789/company-profile-fountain'
@@ -512,7 +512,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
             {
                 id: 'suap',
                 num: '04',
-                indexStr: '04 / 06',
+                indexStr: '04 / 04',
                 title: 'SUAP. Ordering',
                 subtitle: 'Smart QR dine-in ecosystem, real-time KDS & Groq AI assistant',
                 creator: 'Albert Rafael Sinaga (Full-Stack Developer)',
@@ -521,52 +521,10 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
                 format: 'Enterprise QR Dine-in & KDS',
                 language: 'PHP 8.3, Laravel 11, Blade, MySQL',
                 desc: 'An end-to-end dine-in QR ordering system built with Laravel 11, Blade, and MySQL on Laragon. Features table-specific QR ordering, real-time Kitchen Display System (KDS), tent card generator, and integrated Groq AI for allergen inquiries.',
-                img: 'assets/previews/smart-ordering-0.jpg',
+                img: 'assets/previews/suap-showcase.jpg',
                 isLabArt: false,
                 demoUrl: null,
                 githubUrl: 'https://github.com/albrt789/smart-ordering'
-            },
-            {
-                id: 'lanyard',
-                num: '05',
-                indexStr: '05 / 06',
-                title: '3D Verlet Lanyard',
-                subtitle: 'Interactive rigid body badge with realistic cloth and physics simulation',
-                creator: 'Albert Rafael Sinaga (Creative Developer)',
-                date: 'Fall 2026',
-                publisher: 'Experimental Lab / WebGL',
-                format: 'Interactive 3D Simulation',
-                language: 'Three.js, Rapier3D, GLSL',
-                desc: 'Interactive 3D rigid body lanyard badge simulation built using Three.js and Rapier3D physics. Features realistic cloth/strap dynamics, mouse force physics dragging, and zero-distortion texture wrapping.',
-                img: null,
-                isLabArt: true,
-                labClass: 'art-lanyard',
-                labIcon: '✦',
-                labKicker: 'RAPID LAB 05',
-                labSub: 'RAPIER3D / THREE.JS',
-                demoUrl: '#home',
-                githubUrl: 'https://github.com/albrt789/portofolio'
-            },
-            {
-                id: 'stickerpack',
-                num: '06',
-                indexStr: '06 / 06',
-                title: 'Eddy Sticker Pack',
-                subtitle: 'Foil snack wrapper tear simulation with 3D tilted planetary orbit dispersion',
-                creator: 'Albert Rafael Sinaga (UI Motion Designer)',
-                date: 'Winter 2026',
-                publisher: 'Interactive Playground',
-                format: 'Motion & Physics Prototype',
-                language: 'CSS 3D, Matter.js Physics',
-                desc: 'An interactive foil snack wrapper simulation that rips open with physics-based 3D tilted Saturn ring orbit and shockwave dispersion. Features draggable vinyl die-cut stickers and category filtering.',
-                img: null,
-                isLabArt: true,
-                labClass: 'art-sticker',
-                labIcon: '••',
-                labKicker: 'RAPID LAB 06',
-                labSub: 'FOIL PHYSICS / ORBIT',
-                demoUrl: '#skills',
-                githubUrl: 'https://github.com/albrt789/portofolio'
             }
         ];
 
