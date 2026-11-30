@@ -654,11 +654,12 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
         };
     };
 
-    // Helper: Rip & Burst stickers from pouch
+    // Helper: Rip & Burst stickers with 3D orbit choreography around pouch
     const ripAndBurst = () => {
         if (isPouchRipped) return;
         isPouchRipped = true;
 
+        // Phase 0: Anticipation wobble
         pouch.classList.add('is-shaking');
 
         setTimeout(() => {
@@ -666,49 +667,102 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
             pouch.classList.add('is-ripped');
             playground.classList.remove('is-sealed');
 
-            // Animate stickers bursting outward with staggered spring
-            stickers.forEach((stk, idx) => {
-                const pos = getTargetPos(stk, idx);
-                const rot = stk.style.getPropertyValue('--rot') || '0deg';
+            const isMobile = window.innerWidth <= 700;
+            const pRect = playground.getBoundingClientRect();
+            const w = pRect.width || 1000;
+            const h = pRect.height || 600;
 
-                // Initial position at pouch center
+            const rx = isMobile ? Math.min(135, w * 0.38) : Math.min(380, w * 0.35);
+            const ry = isMobile ? Math.min(200, h * 0.30) : Math.min(170, h * 0.26);
+
+            // Phase 1: Erupt from top of pouch and form orbital ring surrounding the pack
+            stickers.forEach((stk, idx) => {
+                const theta0 = (2 * Math.PI * idx) / stickers.length - Math.PI / 2;
+                const ox = 50 + (rx * Math.cos(theta0) / w) * 100;
+                const oy = 50 + (ry * Math.sin(theta0) / h) * 100;
+
+                const isFront = Math.sin(theta0) >= 0;
+                const orbitZ = isFront ? 35 : 15;
+                const orbitScale = isFront ? 1.05 : 0.88;
+                const orbitRot = Math.round(Math.cos(theta0) * 12) + 'deg';
+
+                // Initial position inside top opening of pouch
                 stk.style.left = '50%';
-                stk.style.top = '50%';
-                stk.style.transform = 'translate(-50%, -50%) scale(0.1) rotate(0deg)';
+                stk.style.top = '44%';
+                stk.style.transform = 'translate(-50%, -50%) scale(0.15) rotate(0deg)';
                 stk.style.opacity = '0';
+                stk.style.zIndex = orbitZ;
                 stk.style.transition = 'none';
 
                 // Force layout reflow
                 void stk.offsetWidth;
 
-                // Animate to target
-                const delay = 30 + idx * 24;
+                // Staggered flight into orbit surrounding the pouch
+                const ejectDelay = 20 + idx * 24;
                 setTimeout(() => {
-                    stk.style.transition = 'left 0.75s cubic-bezier(0.18, 1.25, 0.35, 1), top 0.75s cubic-bezier(0.18, 1.25, 0.35, 1), transform 0.65s cubic-bezier(0.18, 1.25, 0.35, 1), opacity 0.3s ease';
-                    stk.style.left = pos.x;
-                    stk.style.top = pos.y;
-                    stk.style.transform = `translate(-50%, -50%) rotate(${rot})`;
+                    stk.classList.add('is-orbiting');
+                    stk.style.transition = 'left 0.7s cubic-bezier(0.18, 1.15, 0.32, 1), top 0.7s cubic-bezier(0.18, 1.15, 0.32, 1), transform 0.65s ease, opacity 0.35s ease';
+                    stk.style.left = `${ox.toFixed(2)}%`;
+                    stk.style.top = `${oy.toFixed(2)}%`;
+                    stk.style.transform = `translate(-50%, -50%) scale(${orbitScale}) rotate(${orbitRot})`;
                     stk.style.opacity = '1';
-                }, delay);
+                }, ejectDelay);
             });
 
-            // Cleanup transitions after burst settles so dragging is instantaneous
+            // Phase 2: Orbital swirl revolution around the pouch
             setTimeout(() => {
+                stickers.forEach((stk, idx) => {
+                    const theta1 = (2 * Math.PI * idx) / stickers.length - Math.PI / 2 + 0.55;
+                    const ox1 = 50 + (rx * Math.cos(theta1) / w) * 100;
+                    const oy1 = 50 + (ry * Math.sin(theta1) / h) * 100;
+
+                    const isFront = Math.sin(theta1) >= 0;
+                    stk.style.zIndex = isFront ? 35 : 15;
+                    const orbitScale = isFront ? 1.05 : 0.88;
+                    const orbitRot = Math.round(Math.cos(theta1) * 14) + 'deg';
+
+                    stk.style.transition = 'left 0.85s cubic-bezier(0.25, 0.1, 0.25, 1), top 0.85s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.85s ease';
+                    stk.style.left = `${ox1.toFixed(2)}%`;
+                    stk.style.top = `${oy1.toFixed(2)}%`;
+                    stk.style.transform = `translate(-50%, -50%) scale(${orbitScale}) rotate(${orbitRot})`;
+                });
+            }, 950);
+
+            // Phase 3: Pouch dissolves & stickers disperse outward across the board
+            setTimeout(() => {
+                pouch.classList.add('is-dissolving');
+
+                stickers.forEach((stk, idx) => {
+                    const pos = getTargetPos(stk, idx);
+                    const rot = stk.style.getPropertyValue('--rot') || '0deg';
+
+                    stk.classList.remove('is-orbiting');
+                    stk.style.zIndex = 10;
+                    stk.style.transition = 'left 0.85s cubic-bezier(0.18, 1.25, 0.35, 1), top 0.85s cubic-bezier(0.18, 1.25, 0.35, 1), transform 0.75s cubic-bezier(0.18, 1.25, 0.35, 1)';
+                    stk.style.left = pos.x;
+                    stk.style.top = pos.y;
+                    stk.style.transform = `translate(-50%, -50%) scale(1) rotate(${rot})`;
+                });
+            }, 1850);
+
+            // Phase 4: Finalize & clean up transitions
+            setTimeout(() => {
+                pouch.classList.add('is-hidden');
                 stickers.forEach((stk) => {
                     stk.style.transition = 'transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.25s ease, opacity 0.3s ease, filter 0.3s ease';
                 });
-                pouch.classList.add('is-hidden');
-            }, 1000);
+            }, 2750);
         }, 320);
     };
 
     // Helper: Pack stickers back into the pouch
     const packUp = () => {
         isPouchRipped = false;
-        pouch.classList.remove('is-hidden', 'is-ripped', 'is-shaking');
+        pouch.classList.remove('is-hidden', 'is-ripped', 'is-shaking', 'is-dissolving');
         pouch.style.display = 'flex';
 
         stickers.forEach((stk) => {
+            stk.classList.remove('is-orbiting');
             stk.style.transition = 'left 0.5s cubic-bezier(0.4, 0, 0.2, 1), top 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s ease, opacity 0.3s ease';
             stk.style.left = '50%';
             stk.style.top = '50%';
@@ -875,20 +929,4 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
         sticker.addEventListener('pointerup', onPointerUp);
         sticker.addEventListener('pointercancel', onPointerUp);
     });
-
-    // Auto-burst when skills section scrolls into view
-    const skillsSection = document.getElementById('skills');
-    if (skillsSection && 'IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting && !autoTriggered && !isPouchRipped) {
-                    autoTriggered = true;
-                    setTimeout(ripAndBurst, 500);
-                    observer.disconnect();
-                }
-            });
-        }, { threshold: 0.25 });
-
-        observer.observe(skillsSection);
-    }
 })();

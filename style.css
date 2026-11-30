@@ -1008,7 +1008,7 @@ canvas.badge-canvas:active {
     50% { transform: scale(1.06); opacity: 1; }
 }
 
-/* Pouch ripped state */
+/* Pouch ripped state: top strip tears off, body stays centered for stickers to orbit */
 .sticker-pouch.is-ripped .pouch-tear-strip {
     transform: translate(95px, -85px) rotate(26deg);
     opacity: 0;
@@ -1016,13 +1016,27 @@ canvas.badge-canvas:active {
 }
 
 .sticker-pouch.is-ripped .pouch-body {
-    transform: translateY(70px) scale(0.85);
+    transform: translateY(4px) perspective(800px) rotateX(6deg) rotateY(-3deg);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Pouch dissolving state: sinks down and fades away after orbit */
+.sticker-pouch.is-dissolving .pouch-body {
+    transform: translateY(75px) scale(0.85);
     opacity: 0;
     pointer-events: none;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
 }
 
 .sticker-pouch.is-hidden {
     display: none !important;
+}
+
+/* Orbiting sticker phase */
+.sticker-item.is-orbiting {
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.12);
 }
 
 /* ==========================================================================
