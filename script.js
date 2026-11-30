@@ -8,6 +8,16 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
 (() => {
     'use strict';
 
+    // Force scroll to top on page load and refresh (disable browser scroll restoration)
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
+    window.addEventListener('beforeunload', () => {
+        window.scrollTo(0, 0);
+    });
+
     // ==========================================================================
     // 1. LENIS SMOOTH SCROLL & NAVBAR SMOOTH NAVIGATION
     // ==========================================================================
@@ -21,6 +31,9 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
                 touchMultiplier: 1.5,
             });
 
+            // Ensure Lenis starts at top
+            lenis.scrollTo(0, { immediate: true });
+
             function raf(time) {
                 lenis.raf(time);
                 requestAnimationFrame(raf);
@@ -30,6 +43,14 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
     } catch (e) {
         console.warn('Lenis scroll error:', e);
     }
+
+    // Double ensure scroll to top on DOMContentLoaded and load
+    window.addEventListener('load', () => {
+        window.scrollTo(0, 0);
+        if (lenis) {
+            lenis.scrollTo(0, { immediate: true });
+        }
+    });
 
     // Smooth scroll for navbar buttons & hash anchor links
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -553,6 +574,10 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
         };
 
         const startSequence = () => {
+            window.scrollTo(0, 0);
+            if (lenis) {
+                lenis.scrollTo(0, { immediate: true });
+            }
             isLoaderFinished = false;
             clearTimers();
             resetLanyardDrop();
