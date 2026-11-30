@@ -524,6 +524,43 @@ canvas.badge-canvas:active {
    SELECTED WORK SECTION (FAN-OUT EDITORIAL SHOWCASE)
    ========================================================================== */
 /* ==========================================================================
+   SECTION LABEL STRIPS (UNIFIED EDITORIAL HEADERS)
+   ========================================================================== */
+.section-label-strip {
+    padding: 0 var(--page-gutter);
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.strip-left {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.tag-label {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.tag-counter {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    opacity: 0.75;
+}
+
+/* ==========================================================================
    SELECTED WORK SECTION (ASTRA BOOK RECOGNITION DEMO INSPIRED)
    ========================================================================== */
 .work-section.astra-work-section {
@@ -1294,21 +1331,6 @@ body:not(.dark) .hint-icon {
 .skills-section {
     padding: 40px 0 100px;
     position: relative;
-}
-
-.skills-section .section-label-strip {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-bottom: 24px;
-}
-
-.strip-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
 }
 
 /* Sticker Pack Toolbar */
@@ -3184,7 +3206,7 @@ body.dark .sound-loader {
         width: 100%;
     }
 
-    .skills-section .section-label-strip {
+    .section-label-strip {
         flex-direction: column;
         align-items: flex-start;
         gap: 12px;
