@@ -135,290 +135,257 @@
         </section>
 
         <!-- ==========================================================================
-             SELECTED WORK (GROKIPEDIA-INSPIRED 3D BOOKSHELF)
+             SELECTED WORK (ASTRA INTERACTIVE PHOTO / BOOK RECOGNITION DEMO)
              ========================================================================== -->
-        <section id="work" class="work-section grokipedia-section" aria-label="Selected work">
+        <section id="work" class="work-section astra-work-section" aria-label="Selected work">
             <div class="section-label-strip">
                 <div class="strip-left">
                     <span class="tag-label">SELECTED WORK</span>
-                    <span class="tag-counter">(03)</span>
+                    <span class="tag-counter">(03 FEATURED)</span>
                 </div>
-                <div class="bookshelf-nav-controls" aria-label="Bookshelf navigation">
-                    <button class="shelf-arrow-btn prev-book" id="btn-prev-book" aria-label="Previous book" title="Previous book">←</button>
-                    <span class="shelf-index-indicator" id="shelf-index-indicator">01 / 03</span>
-                    <button class="shelf-arrow-btn next-book" id="btn-next-book" aria-label="Next book" title="Next book">→</button>
+                <div class="astra-status-badge" aria-label="Recognition status">
+                    <span class="scanner-live-dot"></span>
+                    <span class="scanner-status-text">ASTRA RECOGNITION</span>
+                    <span class="scanner-counter">6 / 6 IDENTIFIED</span>
                 </div>
             </div>
 
-            <div class="bookshelf-stage-wrapper">
-                <!-- Ambient status bar like Grokipedia -->
-                <div class="bookshelf-top-bar">
-                    <div class="shelf-ticker">
-                        <span class="ticker-dot"></span>
-                        <span class="ticker-text">Albert Rafael · Selected Archive</span>
-                        <span class="ticker-date">2026 Edition</span>
+            <!-- Astra Flatlay Stage -->
+            <div class="astra-stage-container" id="astra-stage-container">
+                <div class="astra-table-surface" id="astra-table-surface">
+                    
+                    <!-- ITEM 01: Film Finder (Hero Book) -->
+                    <div class="astra-item astra-item-filmfinder" data-id="filmfinder" data-index="0" role="button" tabindex="0" aria-label="Inspect Film Finder project">
+                        <div class="astra-item-frame">
+                            <div class="astra-cover-img-wrap">
+                                <img src="assets/previews/filmfinder-0.jpg" alt="Film Finder movie recommendation engine cover" class="astra-item-cover" loading="lazy">
+                                <div class="astra-cover-sheen"></div>
+                            </div>
+                            <!-- Astra Computer Vision Bounding Overlays -->
+                            <div class="astra-scan-bracket top-left"></div>
+                            <div class="astra-scan-bracket top-right"></div>
+                            <div class="astra-scan-bracket bottom-left"></div>
+                            <div class="astra-scan-bracket bottom-right"></div>
+                            <div class="astra-scan-tag">
+                                <span class="scan-tag-dot"></span>
+                                <span class="scan-tag-title">Film Finder</span>
+                                <span class="scan-tag-acc">99.8%</span>
+                            </div>
+                        </div>
+                        <div class="astra-caption-preview">
+                            <span class="cap-number">01</span>
+                            <span class="cap-name">Film Finder</span>
+                            <span class="cap-type">Recommendation Engine</span>
+                        </div>
                     </div>
-                    <div class="shelf-hint">Click any book to pull out · Drag or swipe to browse</div>
+
+                    <!-- ITEM 02: Fountain Hide (Artisan Coffee Profile) -->
+                    <div class="astra-item astra-item-fountain" data-id="fountain" data-index="1" role="button" tabindex="0" aria-label="Inspect Fountain Hide project">
+                        <div class="astra-item-frame">
+                            <div class="astra-cover-img-wrap">
+                                <img src="assets/previews/fountain-0.jpg" alt="Fountain Hide coffee profile cover" class="astra-item-cover" loading="lazy">
+                                <div class="astra-cover-sheen"></div>
+                            </div>
+                            <div class="astra-scan-bracket top-left"></div>
+                            <div class="astra-scan-bracket top-right"></div>
+                            <div class="astra-scan-bracket bottom-left"></div>
+                            <div class="astra-scan-bracket bottom-right"></div>
+                            <div class="astra-scan-tag">
+                                <span class="scan-tag-dot"></span>
+                                <span class="scan-tag-title">Fountain Hide</span>
+                                <span class="scan-tag-acc">99.4%</span>
+                            </div>
+                        </div>
+                        <div class="astra-caption-preview">
+                            <span class="cap-number">02</span>
+                            <span class="cap-name">Fountain Hide</span>
+                            <span class="cap-type">Coffee Landing &amp; Reserve</span>
+                        </div>
+                    </div>
+
+                    <!-- ITEM 03: SUAP. (Smart QR Dine-in Ecosystem) -->
+                    <div class="astra-item astra-item-suap" data-id="suap" data-index="2" role="button" tabindex="0" aria-label="Inspect SUAP ordering project">
+                        <div class="astra-item-frame">
+                            <div class="astra-cover-img-wrap">
+                                <img src="assets/previews/smart-ordering-0.jpg" alt="SUAP smart ordering cover" class="astra-item-cover" loading="lazy">
+                                <div class="astra-cover-sheen"></div>
+                            </div>
+                            <div class="astra-scan-bracket top-left"></div>
+                            <div class="astra-scan-bracket top-right"></div>
+                            <div class="astra-scan-bracket bottom-left"></div>
+                            <div class="astra-scan-bracket bottom-right"></div>
+                            <div class="astra-scan-tag">
+                                <span class="scan-tag-dot"></span>
+                                <span class="scan-tag-title">SUAP. Ordering</span>
+                                <span class="scan-tag-acc">99.1%</span>
+                            </div>
+                        </div>
+                        <div class="astra-caption-preview">
+                            <span class="cap-number">03</span>
+                            <span class="cap-name">SUAP.</span>
+                            <span class="cap-type">Laravel 11 &amp; Groq AI KDS</span>
+                        </div>
+                    </div>
+
+                    <!-- ITEM 04: Interactive 3D Lanyard (Lab Artifact) -->
+                    <div class="astra-item astra-item-lanyard" data-id="lanyard" data-index="3" role="button" tabindex="0" aria-label="Inspect 3D Physics Lanyard">
+                        <div class="astra-item-frame astra-frame-editorial">
+                            <div class="astra-lab-cover-art art-lanyard">
+                                <div class="art-graphic-grid"></div>
+                                <span class="art-big-icon">✦</span>
+                                <span class="art-kicker">RAPID LAB 04</span>
+                                <h4 class="art-title">3D Lanyard</h4>
+                                <span class="art-sub">RAPIER3D / THREE.JS</span>
+                            </div>
+                            <div class="astra-scan-bracket top-left"></div>
+                            <div class="astra-scan-bracket top-right"></div>
+                            <div class="astra-scan-bracket bottom-left"></div>
+                            <div class="astra-scan-bracket bottom-right"></div>
+                            <div class="astra-scan-tag">
+                                <span class="scan-tag-dot"></span>
+                                <span class="scan-tag-title">Verlet Lanyard</span>
+                                <span class="scan-tag-acc">98.9%</span>
+                            </div>
+                        </div>
+                        <div class="astra-caption-preview">
+                            <span class="cap-number">04</span>
+                            <span class="cap-name">3D Lanyard</span>
+                            <span class="cap-type">Physics Simulation</span>
+                        </div>
+                    </div>
+
+                    <!-- ITEM 05: Eddy Sticker Pack (Lab Artifact) -->
+                    <div class="astra-item astra-item-stickerpack" data-id="stickerpack" data-index="4" role="button" tabindex="0" aria-label="Inspect Eddy Sticker Pack">
+                        <div class="astra-item-frame astra-frame-editorial">
+                            <div class="astra-lab-cover-art art-sticker">
+                                <div class="art-graphic-grid"></div>
+                                <span class="art-big-icon">••</span>
+                                <span class="art-kicker">RAPID LAB 05</span>
+                                <h4 class="art-title">Eddy Pack</h4>
+                                <span class="art-sub">FOIL PHYSICS / ORBIT</span>
+                            </div>
+                            <div class="astra-scan-bracket top-left"></div>
+                            <div class="astra-scan-bracket top-right"></div>
+                            <div class="astra-scan-bracket bottom-left"></div>
+                            <div class="astra-scan-bracket bottom-right"></div>
+                            <div class="astra-scan-tag">
+                                <span class="scan-tag-dot"></span>
+                                <span class="scan-tag-title">Eddy Pack</span>
+                                <span class="scan-tag-acc">99.5%</span>
+                            </div>
+                        </div>
+                        <div class="astra-caption-preview">
+                            <span class="cap-number">05</span>
+                            <span class="cap-name">Eddy Pack</span>
+                            <span class="cap-type">Foil Burst &amp; Orbit</span>
+                        </div>
+                    </div>
+
+                    <!-- ITEM 06: Alphabet Morph Preloader (Lab Artifact) -->
+                    <div class="astra-item astra-item-preloader" data-id="preloader" data-index="5" role="button" tabindex="0" aria-label="Inspect Alphabet Morph Preloader">
+                        <div class="astra-item-frame astra-frame-editorial">
+                            <div class="astra-lab-cover-art art-morph">
+                                <div class="art-graphic-grid"></div>
+                                <span class="art-big-icon">hi.</span>
+                                <span class="art-kicker">RAPID LAB 06</span>
+                                <h4 class="art-title">Alphabet Morph</h4>
+                                <span class="art-sub">KINETIC AUDIO SYNTH</span>
+                            </div>
+                            <div class="astra-scan-bracket top-left"></div>
+                            <div class="astra-scan-bracket top-right"></div>
+                            <div class="astra-scan-bracket bottom-left"></div>
+                            <div class="astra-scan-bracket bottom-right"></div>
+                            <div class="astra-scan-tag">
+                                <span class="scan-tag-dot"></span>
+                                <span class="scan-tag-title">Alphabet Morph</span>
+                                <span class="scan-tag-acc">98.7%</span>
+                            </div>
+                        </div>
+                        <div class="astra-caption-preview">
+                            <span class="cap-number">06</span>
+                            <span class="cap-name">Alphabet Morph</span>
+                            <span class="cap-type">Typography Sound Engine</span>
+                        </div>
+                    </div>
+
                 </div>
 
-                <!-- The 3D Bookshelf Container -->
-                <div class="bookshelf-container" id="bookshelf-container">
-                    <div class="bookshelf-row" id="bookshelf-row" role="region" aria-label="Project Bookshelf">
-                        
-                        <!-- BOOK 01: Film Finder -->
-                        <div class="shelf-book is-active" data-id="filmfinder" data-index="0" role="button" tabindex="0" aria-label="Film Finder Case Study Book">
-                            <!-- Spine -->
-                            <div class="book-spine spine-navy">
-                                <div class="spine-headcap"></div>
-                                <div class="spine-content">
-                                    <span class="spine-num">01</span>
-                                    <span class="spine-title">Film Finder</span>
-                                    <span class="spine-meta">2026 · AI</span>
-                                </div>
-                                <div class="spine-tail"></div>
-                            </div>
-                            
-                            <!-- Cover -->
-                            <div class="book-cover-wrapper">
-                                <div class="book-cover cover-navy">
-                                    <div class="cover-crease"></div>
-                                    <div class="cover-headband">
-                                        <span class="cover-imprint">ALBERT'S ARCHIVE · VOL. I</span>
-                                        <span class="cover-year">2026</span>
-                                    </div>
-                                    <div class="cover-art-frame">
-                                        <img src="assets/previews/filmfinder-0.jpg" alt="Film Finder artwork" class="cover-illustration" loading="lazy">
-                                        <div class="cover-art-glare"></div>
-                                    </div>
-                                    <div class="cover-typography">
-                                        <span class="cover-kicker">CINEMATIC RECOMMENDATION ENGINE</span>
-                                        <h3 class="cover-title">Film Finder</h3>
-                                        <p class="cover-author">TF-IDF Vectorization &amp; Cosine Similarity</p>
-                                    </div>
-                                    <div class="cover-footer-emboss">
-                                        <span>VERCEL / TMDB API</span>
-                                        <span class="cover-colophon">✦</span>
-                                    </div>
-                                </div>
-                                <div class="book-pages-3d" aria-hidden="true"></div>
-                            </div>
-                        </div>
-
-                        <!-- BOOK 02: Fountain Hide -->
-                        <div class="shelf-book" data-id="fountain" data-index="1" role="button" tabindex="0" aria-label="Fountain Hide Case Study Book">
-                            <!-- Spine -->
-                            <div class="book-spine spine-terracotta">
-                                <div class="spine-headcap"></div>
-                                <div class="spine-content">
-                                    <span class="spine-num">02</span>
-                                    <span class="spine-title">Fountain Hide</span>
-                                    <span class="spine-meta">2026 · WEB</span>
-                                </div>
-                                <div class="spine-tail"></div>
-                            </div>
-                            
-                            <!-- Cover -->
-                            <div class="book-cover-wrapper">
-                                <div class="book-cover cover-terracotta">
-                                    <div class="cover-crease"></div>
-                                    <div class="cover-headband">
-                                        <span class="cover-imprint">ALBERT'S ARCHIVE · VOL. II</span>
-                                        <span class="cover-year">2026</span>
-                                    </div>
-                                    <div class="cover-art-frame">
-                                        <img src="assets/previews/fountain-0.jpg" alt="Fountain Hide coffee profile artwork" class="cover-illustration" loading="lazy">
-                                        <div class="cover-art-glare"></div>
-                                    </div>
-                                    <div class="cover-typography">
-                                        <span class="cover-kicker">ARTISAN COFFEE ROASTERS PROFILE</span>
-                                        <h3 class="cover-title">Fountain Hide</h3>
-                                        <p class="cover-author">Interactive Menu &amp; Table Reservations</p>
-                                    </div>
-                                    <div class="cover-footer-emboss">
-                                        <span>DEPOK, WEST JAVA</span>
-                                        <span class="cover-colophon">✦</span>
-                                    </div>
-                                </div>
-                                <div class="book-pages-3d" aria-hidden="true"></div>
-                            </div>
-                        </div>
-
-                        <!-- BOOK 03: SUAP. -->
-                        <div class="shelf-book" data-id="suap" data-index="2" role="button" tabindex="0" aria-label="SUAP. Smart Ordering Case Study Book">
-                            <!-- Spine -->
-                            <div class="book-spine spine-emerald">
-                                <div class="spine-headcap"></div>
-                                <div class="spine-content">
-                                    <span class="spine-num">03</span>
-                                    <span class="spine-title">SUAP. Ordering</span>
-                                    <span class="spine-meta">2026 · FULLSTACK</span>
-                                </div>
-                                <div class="spine-tail"></div>
-                            </div>
-                            
-                            <!-- Cover -->
-                            <div class="book-cover-wrapper">
-                                <div class="book-cover cover-emerald">
-                                    <div class="cover-crease"></div>
-                                    <div class="cover-headband">
-                                        <span class="cover-imprint">ALBERT'S ARCHIVE · VOL. III</span>
-                                        <span class="cover-year">2026</span>
-                                    </div>
-                                    <div class="cover-art-frame">
-                                        <img src="assets/previews/smart-ordering-0.jpg" alt="SUAP smart ordering artwork" class="cover-illustration" loading="lazy">
-                                        <div class="cover-art-glare"></div>
-                                    </div>
-                                    <div class="cover-typography">
-                                        <span class="cover-kicker">SMART DINE-IN QR ECOSYSTEM</span>
-                                        <h3 class="cover-title">SUAP.</h3>
-                                        <p class="cover-author">Laravel 11, Blade, KDS &amp; Groq AI</p>
-                                    </div>
-                                    <div class="cover-footer-emboss">
-                                        <span>LARAGON / MYSQL</span>
-                                        <span class="cover-colophon">✦</span>
-                                    </div>
-                                </div>
-                                <div class="book-pages-3d" aria-hidden="true"></div>
-                            </div>
-                        </div>
-
-                        <!-- BOOK 04: Physics Lanyard (Lab Companion) -->
-                        <div class="shelf-book book-companion" data-id="lanyard" data-index="3" role="button" tabindex="0" aria-label="3D Physics Lanyard Case Study Book">
-                            <div class="book-spine spine-charcoal">
-                                <div class="spine-headcap"></div>
-                                <div class="spine-content">
-                                    <span class="spine-num">04</span>
-                                    <span class="spine-title">Physics Lanyard</span>
-                                    <span class="spine-meta">Three.js</span>
-                                </div>
-                                <div class="spine-tail"></div>
-                            </div>
-                            <div class="book-cover-wrapper">
-                                <div class="book-cover cover-charcoal">
-                                    <div class="cover-crease"></div>
-                                    <div class="cover-headband">
-                                        <span class="cover-imprint">LAB NOTEBOOK · EXP 04</span>
-                                        <span class="cover-year">2026</span>
-                                    </div>
-                                    <div class="cover-art-frame cover-art-minimal">
-                                        <div class="art-icon-badge">✦</div>
-                                    </div>
-                                    <div class="cover-typography">
-                                        <span class="cover-kicker">INTERACTIVE 3D RIGID BODY SIMULATION</span>
-                                        <h3 class="cover-title">Verlet Lanyard</h3>
-                                        <p class="cover-author">Rapier3D Physics &amp; Dynamic CatmullRom Curve</p>
-                                    </div>
-                                    <div class="cover-footer-emboss">
-                                        <span>HERO INTERACTIVE BADGE</span>
-                                        <span class="cover-colophon">✦</span>
-                                    </div>
-                                </div>
-                                <div class="book-pages-3d" aria-hidden="true"></div>
-                            </div>
-                        </div>
-
-                        <!-- BOOK 05: Eddy Sticker Pack (Lab Companion) -->
-                        <div class="shelf-book book-companion" data-id="stickerpack" data-index="4" role="button" tabindex="0" aria-label="Eddy Sticker Pack Case Study Book">
-                            <div class="book-spine spine-amber">
-                                <div class="spine-headcap"></div>
-                                <div class="spine-content">
-                                    <span class="spine-num">05</span>
-                                    <span class="spine-title">Eddy Sticker Pack</span>
-                                    <span class="spine-meta">Foil Physics</span>
-                                </div>
-                                <div class="spine-tail"></div>
-                            </div>
-                            <div class="book-cover-wrapper">
-                                <div class="book-cover cover-amber">
-                                    <div class="cover-crease"></div>
-                                    <div class="cover-headband">
-                                        <span class="cover-imprint">LAB NOTEBOOK · EXP 05</span>
-                                        <span class="cover-year">2026</span>
-                                    </div>
-                                    <div class="cover-art-frame cover-art-minimal">
-                                        <div class="art-icon-badge">••</div>
-                                    </div>
-                                    <div class="cover-typography">
-                                        <span class="cover-kicker">3D ORBIT &amp; CRIMP FOIL BURST</span>
-                                        <h3 class="cover-title">Vinyl Tool Pack</h3>
-                                        <p class="cover-author">Tilted Saturn Ring Swirl &amp; Die-Cut Stickers</p>
-                                    </div>
-                                    <div class="cover-footer-emboss">
-                                        <span>CORE STACK TOOLBOX</span>
-                                        <span class="cover-colophon">✦</span>
-                                    </div>
-                                </div>
-                                <div class="book-pages-3d" aria-hidden="true"></div>
-                            </div>
-                        </div>
-
-                        <!-- BOOK 06: Alphabet Morph (Lab Companion) -->
-                        <div class="shelf-book book-companion" data-id="preloader" data-index="5" role="button" tabindex="0" aria-label="Alphabet Morph Engine Case Study Book">
-                            <div class="book-spine spine-indigo">
-                                <div class="spine-headcap"></div>
-                                <div class="spine-content">
-                                    <span class="spine-num">06</span>
-                                    <span class="spine-title">Alphabet Morph</span>
-                                    <span class="spine-meta">Kinetic UI</span>
-                                </div>
-                                <div class="spine-tail"></div>
-                            </div>
-                            <div class="book-cover-wrapper">
-                                <div class="book-cover cover-indigo">
-                                    <div class="cover-crease"></div>
-                                    <div class="cover-headband">
-                                        <span class="cover-imprint">LAB NOTEBOOK · EXP 06</span>
-                                        <span class="cover-year">2026</span>
-                                    </div>
-                                    <div class="cover-art-frame cover-art-minimal">
-                                        <div class="art-icon-badge">hi.</div>
-                                    </div>
-                                    <div class="cover-typography">
-                                        <span class="cover-kicker">TYPOGRAPHIC SOUND SCRAMBLE</span>
-                                        <h3 class="cover-title">Kinetic Preloader</h3>
-                                        <p class="cover-author">Web Audio Synth Frequencies &amp; Fuse Matrix</p>
-                                    </div>
-                                    <div class="cover-footer-emboss">
-                                        <span>STARTUP SEQUENCE</span>
-                                        <span class="cover-colophon">✦</span>
-                                    </div>
-                                </div>
-                                <div class="book-pages-3d" aria-hidden="true"></div>
-                            </div>
-                        </div>
-
-                    </div>
-                    <!-- The physical wooden/metal bookshelf ledge bar -->
-                    <div class="bookshelf-ledge" aria-hidden="true">
-                        <div class="ledge-top-highlight"></div>
-                        <div class="ledge-face"></div>
-                        <div class="ledge-shadow"></div>
-                    </div>
+                <!-- Footer hint -->
+                <div class="astra-table-footer-hint">
+                    <span class="hint-icon">✦</span>
+                    <span>Click any recognized item to inspect metadata, architecture specs, and live deployment.</span>
                 </div>
+            </div>
 
-                <!-- Editorial Bottom Detail Card (Synchronized with active book) -->
-                <div class="bookshelf-active-details" id="bookshelf-active-details" aria-live="polite">
-                    <div class="detail-header-row">
-                        <div class="detail-heading">
-                            <span class="detail-number" id="detail-number">01</span>
-                            <h3 class="detail-title" id="detail-title">Film Finder</h3>
-                            <span class="detail-season" id="detail-season">Summer 2026</span>
-                        </div>
-                        <div class="detail-actions">
-                            <a href="https://film-finder-navy.vercel.app/" target="_blank" rel="noopener noreferrer" class="link-pill primary" id="detail-link-demo">Live Demo ↗</a>
-                            <a href="https://github.com/albrt789/film-finder" target="_blank" rel="noopener noreferrer" class="link-pill" id="detail-link-github">GitHub ↗</a>
-                            <button class="link-pill shelf-put-back-btn" id="btn-shelf-putback" aria-label="Put book back into shelf">Put Back ✕</button>
+            <!-- ASTRA MODAL / DETAIL OVERLAY (Identical to Astra Video Recognition View) -->
+            <div class="astra-recognition-modal" id="astra-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Astra Project Recognition Details">
+                <div class="astra-modal-backdrop" id="astra-modal-backdrop"></div>
+                
+                <div class="astra-modal-content" id="astra-modal-content">
+                    <button class="astra-modal-close-btn" id="btn-astra-close" aria-label="Close recognition view">
+                        <span>✕</span>
+                        <span class="close-label">ESC</span>
+                    </button>
+
+                    <!-- Left: Large Focused Book/Cover -->
+                    <div class="astra-modal-cover-column">
+                        <div class="astra-modal-cover-card" id="modal-cover-card">
+                            <img src="assets/previews/filmfinder-0.jpg" alt="Active book cover" id="modal-cover-img" class="modal-cover-img">
+                            <div class="modal-cover-fallback" id="modal-cover-fallback" style="display: none;">
+                                <span class="fallback-icon" id="modal-fallback-icon">✦</span>
+                                <span class="fallback-title" id="modal-fallback-title">Case Study</span>
+                            </div>
+                            <div class="modal-cover-shadow"></div>
                         </div>
                     </div>
-                    <p class="detail-summary" id="detail-summary">
-                        A movie recommendation engine built with Python, Flask, and Pandas. Utilizes TF-IDF vectorization and cosine similarity to discover shared plot themes and suggest films, integrated with TMDB API and hosted on Vercel.
-                    </p>
-                    <div class="detail-tags" id="detail-tags">
-                        <span class="detail-tag">Python</span>
-                        <span class="detail-tag">Flask</span>
-                        <span class="detail-tag">Pandas</span>
-                        <span class="detail-tag">TMDB API</span>
-                        <span class="detail-tag">Vercel</span>
+
+                    <!-- Right: Astra Editorial Metadata Card -->
+                    <div class="astra-modal-meta-column">
+                        <div class="modal-kicker-row">
+                            <span class="modal-rec-badge">ASTRA RECOGNIZED</span>
+                            <span class="modal-item-index" id="modal-item-index">01 / 06</span>
+                        </div>
+
+                        <h2 class="modal-title" id="modal-title">Film Finder</h2>
+                        <div class="modal-subtitle" id="modal-subtitle">A movie recommendation engine, open to shared plot themes</div>
+                        <div class="modal-creator" id="modal-creator">Albert Rafael Sinaga (Lead Engineer)</div>
+
+                        <!-- 2-Column Metadata Spec Grid (Identical to Astra) -->
+                        <div class="modal-spec-grid">
+                            <div class="spec-cell">
+                                <span class="spec-label">Date</span>
+                                <span class="spec-value" id="spec-date">Summer 2026</span>
+                            </div>
+                            <div class="spec-cell">
+                                <span class="spec-label">Publisher / Host</span>
+                                <span class="spec-value" id="spec-publisher">Vercel Cloud Platform</span>
+                            </div>
+                            <div class="spec-cell">
+                                <span class="spec-label">Format</span>
+                                <span class="spec-value" id="spec-format">Full-Stack Web Application</span>
+                            </div>
+                            <div class="spec-cell">
+                                <span class="spec-label">Language &amp; Tech</span>
+                                <span class="spec-value" id="spec-language">Python 3.12, Flask, Pandas</span>
+                            </div>
+                        </div>
+
+                        <!-- Descriptive narrative paragraph -->
+                        <p class="modal-description" id="modal-description">
+                            A movie recommendation engine built with Python, Flask, and Pandas. Utilizes TF-IDF vectorization and cosine similarity to discover shared plot themes and suggest films, integrated with TMDB API and hosted on Vercel.
+                        </p>
+
+                        <!-- Action Link Buttons & Pagination -->
+                        <div class="modal-actions-row">
+                            <div class="modal-links-group">
+                                <a href="https://film-finder-navy.vercel.app/" target="_blank" rel="noopener noreferrer" class="link-pill primary" id="modal-link-demo">Live Demo ↗</a>
+                                <a href="https://github.com/albrt789/film-finder" target="_blank" rel="noopener noreferrer" class="link-pill" id="modal-link-github">GitHub Repository ↗</a>
+                            </div>
+                            <div class="modal-nav-arrows">
+                                <button class="modal-arrow-btn" id="modal-prev-btn" aria-label="Previous recognized item">←</button>
+                                <button class="modal-arrow-btn" id="modal-next-btn" aria-label="Next recognized item">→</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

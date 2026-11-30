@@ -429,107 +429,209 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
     }
 
     // ==========================================================================
-    // 6. GROKIPEDIA-INSPIRED 3D BOOKSHELF CONTROLLER
+    // 6. ASTRA COMPUTER VISION / BOOK RECOGNITION CONTROLLER
     // ==========================================================================
     (() => {
-        const bookshelfContainer = document.getElementById('bookshelf-container');
-        const shelfBooks = document.querySelectorAll('.shelf-book');
-        const btnPrev = document.getElementById('btn-prev-book');
-        const btnNext = document.getElementById('btn-next-book');
-        const indexIndicator = document.getElementById('shelf-index-indicator');
-        const btnPutBack = document.getElementById('btn-shelf-putback');
+        const astraItems = document.querySelectorAll('.astra-item');
+        const modal = document.getElementById('astra-modal');
+        const modalBackdrop = document.getElementById('astra-modal-backdrop');
+        const btnClose = document.getElementById('btn-astra-close');
+        const btnPrev = document.getElementById('modal-prev-btn');
+        const btnNext = document.getElementById('modal-next-btn');
 
-        const elNum = document.getElementById('detail-number');
-        const elTitle = document.getElementById('detail-title');
-        const elSeason = document.getElementById('detail-season');
-        const elSummary = document.getElementById('detail-summary');
-        const elTags = document.getElementById('detail-tags');
-        const linkDemo = document.getElementById('detail-link-demo');
-        const linkGithub = document.getElementById('detail-link-github');
+        const elItemIndex = document.getElementById('modal-item-index');
+        const elTitle = document.getElementById('modal-title');
+        const elSubtitle = document.getElementById('modal-subtitle');
+        const elCreator = document.getElementById('modal-creator');
+        const elDate = document.getElementById('spec-date');
+        const elPublisher = document.getElementById('spec-publisher');
+        const elFormat = document.getElementById('spec-format');
+        const elLanguage = document.getElementById('spec-language');
+        const elDescription = document.getElementById('modal-description');
+        const linkDemo = document.getElementById('modal-link-demo');
+        const linkGithub = document.getElementById('modal-link-github');
+        const coverImg = document.getElementById('modal-cover-img');
+        const coverFallback = document.getElementById('modal-cover-fallback');
+        const fallbackIcon = document.getElementById('modal-fallback-icon');
+        const fallbackTitle = document.getElementById('modal-fallback-title');
 
-        if (!bookshelfContainer || shelfBooks.length === 0) return;
+        if (!modal || astraItems.length === 0) return;
 
-        const booksData = [
+        const astraData = [
             {
                 id: 'filmfinder',
                 num: '01',
+                indexStr: '01 / 06',
                 title: 'Film Finder',
-                season: 'Summer 2026',
-                summary: 'A movie recommendation engine built with Python, Flask, and Pandas. Utilizes TF-IDF vectorization and cosine similarity to discover shared plot themes and suggest films, integrated with TMDB API and hosted on Vercel.',
-                tags: ['Python', 'Flask', 'Pandas', 'TMDB API', 'Vercel', 'Cosine Similarity'],
+                subtitle: 'A movie recommendation engine, open to shared plot themes',
+                creator: 'Albert Rafael Sinaga (Lead Engineer)',
+                date: 'Summer 2026',
+                publisher: 'Vercel Cloud Platform',
+                format: 'Full-Stack Web Application',
+                language: 'Python 3.12, Flask, Pandas',
+                desc: 'A movie recommendation engine built with Python, Flask, and Pandas. Utilizes TF-IDF vectorization and cosine similarity to discover shared plot themes and suggest films, integrated with TMDB API and hosted on Vercel.',
+                img: 'assets/previews/filmfinder-0.jpg',
+                isLabArt: false,
                 demoUrl: 'https://film-finder-navy.vercel.app/',
                 githubUrl: 'https://github.com/albrt789/film-finder'
             },
             {
                 id: 'fountain',
                 num: '02',
+                indexStr: '02 / 06',
                 title: 'Fountain Hide',
-                season: 'Aug 2026',
-                summary: 'A modern, responsive company profile and landing page for Fountain Hide coffee shop in Depok. Features interactive categorized food & brew menus, customer guestbook note submissions, table reservation flows, and photo lightboxes.',
-                tags: ['HTML5', 'CSS3', 'JavaScript', 'Vercel', 'Company Profile', 'Reservations'],
+                subtitle: 'Artisan coffee profile, interactive reserve & guestbook experience',
+                creator: 'Albert Rafael Sinaga (Frontend Architect)',
+                date: 'Aug 2026',
+                publisher: 'Vercel Platform / Depok, ID',
+                format: 'Artisan Web Platform & Reserve',
+                language: 'HTML5, CSS3, Vanilla JS',
+                desc: 'A modern, responsive company profile and landing page for Fountain Hide coffee shop in Depok. Features interactive categorized food & brew menus, customer guestbook note submissions, table reservation flows, and photo lightboxes.',
+                img: 'assets/previews/fountain-0.jpg',
+                isLabArt: false,
                 demoUrl: 'https://fountain-olive.vercel.app/',
                 githubUrl: 'https://github.com/albrt789/company-profile-fountain'
             },
             {
                 id: 'suap',
                 num: '03',
+                indexStr: '03 / 06',
                 title: 'SUAP. Ordering',
-                season: 'Oct 2026',
-                summary: 'An end-to-end dine-in QR ordering system built with Laravel 11, Blade, and MySQL on Laragon. Features table-specific QR ordering, real-time Kitchen Display System (KDS), tent card generator, and integrated Groq AI for allergen inquiries.',
-                tags: ['PHP 8.3', 'Laravel 11', 'Blade', 'MySQL', 'Laragon', 'Groq AI', 'KDS'],
+                subtitle: 'Smart QR dine-in ecosystem, real-time KDS & Groq AI assistant',
+                creator: 'Albert Rafael Sinaga (Full-Stack Developer)',
+                date: 'Oct 2026',
+                publisher: 'Localhost / Laragon Ecosystem',
+                format: 'Enterprise QR Dine-in & KDS',
+                language: 'PHP 8.3, Laravel 11, Blade, MySQL',
+                desc: 'An end-to-end dine-in QR ordering system built with Laravel 11, Blade, and MySQL on Laragon. Features table-specific QR ordering, real-time Kitchen Display System (KDS), tent card generator, and integrated Groq AI for allergen inquiries.',
+                img: 'assets/previews/smart-ordering-0.jpg',
+                isLabArt: false,
                 demoUrl: null,
                 githubUrl: 'https://github.com/albrt789/smart-ordering'
             },
             {
                 id: 'lanyard',
                 num: '04',
-                title: 'Verlet Lanyard',
-                season: 'Fall 2026',
-                summary: 'Interactive 3D rigid body lanyard badge simulation built using Three.js and Rapier3D physics. Features realistic cloth/strap dynamics, mouse force physics dragging, and zero-distortion texture wrapping.',
-                tags: ['Three.js', 'Rapier3D', 'WebGL', 'Physics Engine', 'Interactive 3D'],
+                indexStr: '04 / 06',
+                title: '3D Verlet Lanyard',
+                subtitle: 'Interactive rigid body badge with realistic cloth and physics simulation',
+                creator: 'Albert Rafael Sinaga (Creative Developer)',
+                date: 'Fall 2026',
+                publisher: 'Experimental Lab / WebGL',
+                format: 'Interactive 3D Simulation',
+                language: 'Three.js, Rapier3D, GLSL',
+                desc: 'Interactive 3D rigid body lanyard badge simulation built using Three.js and Rapier3D physics. Features realistic cloth/strap dynamics, mouse force physics dragging, and zero-distortion texture wrapping.',
+                img: null,
+                isLabArt: true,
+                labClass: 'art-lanyard',
+                labIcon: '✦',
+                labKicker: 'RAPID LAB 04',
+                labSub: 'RAPIER3D / THREE.JS',
                 demoUrl: '#home',
                 githubUrl: 'https://github.com/albrt789/portofolio'
             },
             {
                 id: 'stickerpack',
                 num: '05',
+                indexStr: '05 / 06',
                 title: 'Eddy Sticker Pack',
-                season: 'Winter 2026',
-                summary: 'An interactive foil snack wrapper simulation that rips open with physics-based 3D tilted Saturn ring orbit and shockwave dispersion. Features draggable vinyl die-cut stickers and category filtering.',
-                tags: ['Physics Motion', '3D Orbit Swirl', 'Foil Wrapper', 'CSS 3D', 'Interactive UI'],
+                subtitle: 'Foil snack wrapper tear simulation with 3D tilted planetary orbit dispersion',
+                creator: 'Albert Rafael Sinaga (UI Motion Designer)',
+                date: 'Winter 2026',
+                publisher: 'Interactive Playground',
+                format: 'Motion & Physics Prototype',
+                language: 'CSS 3D, Matter.js Physics',
+                desc: 'An interactive foil snack wrapper simulation that rips open with physics-based 3D tilted Saturn ring orbit and shockwave dispersion. Features draggable vinyl die-cut stickers and category filtering.',
+                img: null,
+                isLabArt: true,
+                labClass: 'art-sticker',
+                labIcon: '••',
+                labKicker: 'RAPID LAB 05',
+                labSub: 'FOIL PHYSICS / ORBIT',
                 demoUrl: '#skills',
                 githubUrl: 'https://github.com/albrt789/portofolio'
             },
             {
                 id: 'preloader',
                 num: '06',
-                title: 'Kinetic Preloader',
-                season: 'Winter 2026',
-                summary: 'Typographic sound engine and morphing startup sequence. Fast kinetic letter scramble that merges and fuses into a clean greeting badge accompanied by procedural Web Audio API synth tones.',
-                tags: ['Web Audio API', 'Kinetic Typography', 'CSS Animations', 'Morphing UI'],
+                indexStr: '06 / 06',
+                title: 'Alphabet Morph',
+                subtitle: 'Typographic sound engine and procedural audio synthesizer',
+                creator: 'Albert Rafael Sinaga (Audio & Type Engineer)',
+                date: 'Winter 2026',
+                publisher: 'Sonic Labs / Vercel',
+                format: 'Kinetic Sound Experience',
+                language: 'Web Audio API, SVG Morph',
+                desc: 'Typographic sound engine and morphing startup sequence. Fast kinetic letter scramble that merges and fuses into a clean greeting badge accompanied by procedural Web Audio API synth tones.',
+                img: null,
+                isLabArt: true,
+                labClass: 'art-morph',
+                labIcon: 'hi.',
+                labKicker: 'RAPID LAB 06',
+                labSub: 'KINETIC AUDIO SYNTH',
                 demoUrl: '#home',
                 githubUrl: 'https://github.com/albrt789/portofolio'
             }
         ];
 
-        let activeIndex = 0;
-        let isShelved = false;
+        let currentIndex = 0;
+        let isModalOpen = false;
 
-        const updateDetails = (idx) => {
-            const data = booksData[idx] || booksData[0];
-            if (elNum) elNum.textContent = data.num;
+        // Subtle procedural scanner chirp audio
+        const playScanTone = (freq = 880) => {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.5, ctx.currentTime + 0.06);
+                gain.gain.setValueAtTime(0.04, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.08);
+            } catch (e) {
+                // AudioContext blocked or not supported
+            }
+        };
+
+        const renderItem = (index) => {
+            const data = astraData[index] || astraData[0];
+            currentIndex = index;
+
+            if (elItemIndex) elItemIndex.textContent = data.indexStr;
             if (elTitle) elTitle.textContent = data.title;
-            if (elSeason) elSeason.textContent = data.season;
-            if (elSummary) elSummary.textContent = data.summary;
+            if (elSubtitle) elSubtitle.textContent = data.subtitle;
+            if (elCreator) elCreator.textContent = data.creator;
+            if (elDate) elDate.textContent = data.date;
+            if (elPublisher) elPublisher.textContent = data.publisher;
+            if (elFormat) elFormat.textContent = data.format;
+            if (elLanguage) elLanguage.textContent = data.language;
+            if (elDescription) elDescription.textContent = data.desc;
 
-            if (indexIndicator) {
-                indexIndicator.textContent = `${data.num} / 0${Math.min(9, booksData.length)}`;
+            // Artwork / Cover Handling
+            if (data.img) {
+                if (coverImg) {
+                    coverImg.src = data.img;
+                    coverImg.alt = `${data.title} cover artwork`;
+                    coverImg.style.display = 'block';
+                }
+                if (coverFallback) coverFallback.style.display = 'none';
+            } else {
+                if (coverImg) coverImg.style.display = 'none';
+                if (coverFallback) {
+                    coverFallback.style.display = 'flex';
+                    coverFallback.className = `modal-cover-fallback ${data.labClass || ''}`;
+                    if (fallbackIcon) fallbackIcon.textContent = data.labIcon || '✦';
+                    if (fallbackTitle) fallbackTitle.textContent = data.title;
+                }
             }
 
-            if (elTags) {
-                elTags.innerHTML = data.tags.map(t => `<span class="detail-tag">${t}</span>`).join('');
-            }
-
+            // Links handling
             if (linkDemo) {
                 if (data.demoUrl) {
                     linkDemo.style.display = 'inline-flex';
@@ -548,109 +650,102 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
                 }
             }
 
-            if (btnPutBack) {
-                btnPutBack.textContent = 'Put Back ✕';
-            }
-        };
-
-        const setActiveBook = (idx, smoothScroll = true) => {
-            isShelved = false;
-            activeIndex = ((idx % shelfBooks.length) + shelfBooks.length) % shelfBooks.length;
-
-            shelfBooks.forEach((book, i) => {
-                if (i === activeIndex) {
-                    book.classList.add('is-active');
-                    book.setAttribute('aria-expanded', 'true');
+            // Highlight tabletop element
+            astraItems.forEach((item, idx) => {
+                if (idx === index) {
+                    item.classList.add('is-active');
                 } else {
-                    book.classList.remove('is-active');
-                    book.setAttribute('aria-expanded', 'false');
+                    item.classList.remove('is-active');
                 }
             });
-
-            updateDetails(activeIndex);
-
-            // Center active book horizontally in shelf
-            if (smoothScroll && shelfBooks[activeIndex]) {
-                const targetBook = shelfBooks[activeIndex];
-                const containerRect = bookshelfContainer.getBoundingClientRect();
-                const bookRect = targetBook.getBoundingClientRect();
-                const scrollLeftTarget = bookshelfContainer.scrollLeft + (bookRect.left - containerRect.left) - (containerRect.width / 2) + (bookRect.width / 2);
-
-                bookshelfContainer.scrollTo({
-                    left: Math.max(0, scrollLeftTarget),
-                    behavior: 'smooth'
-                });
-            }
         };
 
-        const putBackAll = () => {
-            isShelved = true;
-            shelfBooks.forEach((book) => {
-                book.classList.remove('is-active');
-                book.setAttribute('aria-expanded', 'false');
-            });
-
-            if (elNum) elNum.textContent = '--';
-            if (elTitle) elTitle.textContent = "Albert's Bookshelf";
-            if (elSeason) elSeason.textContent = 'Archive View';
-            if (elSummary) elSummary.textContent = 'All volumes are filed on the shelf. Select any spine or click next/previous to draw out a book and read the case study.';
-            if (indexIndicator) indexIndicator.textContent = 'SHELF';
-            if (linkDemo) linkDemo.style.display = 'none';
-            if (linkGithub) linkGithub.style.display = 'none';
-            if (btnPutBack) btnPutBack.textContent = 'Draw 01 ↗';
+        const openModal = (index) => {
+            isModalOpen = true;
+            renderItem(index);
+            modal.classList.add('is-open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            playScanTone(740);
         };
 
-        // Click on individual books
-        shelfBooks.forEach((book, idx) => {
-            book.addEventListener('click', () => {
-                if (book.classList.contains('is-active')) {
-                    // Clicking open book again or links
-                    return;
-                }
-                setActiveBook(idx);
+        const closeModal = () => {
+            isModalOpen = false;
+            modal.classList.remove('is-open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            astraItems.forEach(item => item.classList.remove('is-active'));
+        };
+
+        const prevItem = () => {
+            const nextIdx = (currentIndex - 1 + astraData.length) % astraData.length;
+            renderItem(nextIdx);
+            playScanTone(660);
+        };
+
+        const nextItem = () => {
+            const nextIdx = (currentIndex + 1) % astraData.length;
+            renderItem(nextIdx);
+            playScanTone(920);
+        };
+
+        // Attach item click handlers
+        astraItems.forEach((item) => {
+            const idx = parseInt(item.getAttribute('data-index'), 10) || 0;
+            item.addEventListener('click', () => {
+                openModal(idx);
             });
 
-            book.addEventListener('keydown', (e) => {
+            item.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    setActiveBook(idx);
+                    openModal(idx);
                 }
             });
         });
 
-        // Navigation controls
+        // Close triggers
+        if (btnClose) {
+            btnClose.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal();
+            });
+        }
+
+        if (modalBackdrop) {
+            modalBackdrop.addEventListener('click', closeModal);
+        }
+
+        // Pagination buttons
         if (btnPrev) {
-            btnPrev.addEventListener('click', () => {
-                if (isShelved) {
-                    setActiveBook(0);
-                } else {
-                    setActiveBook(activeIndex - 1);
-                }
+            btnPrev.addEventListener('click', (e) => {
+                e.preventDefault();
+                prevItem();
             });
         }
 
         if (btnNext) {
-            btnNext.addEventListener('click', () => {
-                if (isShelved) {
-                    setActiveBook(0);
-                } else {
-                    setActiveBook(activeIndex + 1);
-                }
+            btnNext.addEventListener('click', (e) => {
+                e.preventDefault();
+                nextItem();
             });
         }
 
-        if (btnPutBack) {
-            btnPutBack.addEventListener('click', () => {
-                if (isShelved) {
-                    setActiveBook(activeIndex);
-                } else {
-                    putBackAll();
-                }
-            });
-        }
+        // Keyboard controls
+        window.addEventListener('keydown', (e) => {
+            if (!isModalOpen) return;
 
-        // Initialize with Book 01 open
-        setActiveBook(0, false);
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeModal();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevItem();
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                nextItem();
+            }
+        });
     })();
 
     // ==========================================================================
