@@ -324,8 +324,22 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
     // 5. 3D PHYSICS LANYARD BADGE ENGINE (THREE.JS + RAPIER3D)
     // ==========================================================================
     const canvas = document.getElementById('lanyard-canvas');
+    const lanyardContainer = document.getElementById('lanyard-container');
     const stillImg = document.getElementById('badge-still-img');
     const hint = document.getElementById('lanyard-hint');
+
+    const triggerLanyardDrop = () => {
+        if (!lanyardContainer) return;
+        lanyardContainer.classList.remove('initial-drop');
+        void lanyardContainer.offsetWidth;
+        lanyardContainer.classList.add('drop-animate');
+    };
+
+    const resetLanyardDrop = () => {
+        if (!lanyardContainer) return;
+        lanyardContainer.classList.remove('drop-animate');
+        lanyardContainer.classList.add('initial-drop');
+    };
 
     if (canvas && createBadgeScene) {
         const config = {
@@ -532,6 +546,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
             clearTimers();
 
             soundLoader.classList.add('is-exiting');
+            setTimeout(triggerLanyardDrop, 100);
             setTimeout(() => {
                 soundLoader.style.display = 'none';
             }, 550);
@@ -540,6 +555,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
         const startSequence = () => {
             isLoaderFinished = false;
             clearTimers();
+            resetLanyardDrop();
             soundLoader.style.display = 'flex';
             soundLoader.classList.remove('is-exiting');
 
@@ -596,5 +612,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
         } else {
             document.addEventListener('DOMContentLoaded', startSequence);
         }
+    } else {
+        triggerLanyardDrop();
     }
 })();
