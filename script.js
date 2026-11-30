@@ -616,3 +616,279 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
         triggerLanyardDrop();
     }
 })();
+
+// ==========================================================================
+// EDDY-INSPIRED INTERACTIVE STICKER PACK (TOOLBOX)
+// ==========================================================================
+(() => {
+    const stageContainer = document.getElementById('sticker-stage-container');
+    const playground = document.getElementById('sticker-playground');
+    const pouch = document.getElementById('sticker-pouch');
+    const skillsTable = document.getElementById('skills-table');
+    const btnBurst = document.getElementById('btn-burst-stickers');
+    const btnPack = document.getElementById('btn-pack-stickers');
+    const btnToggleTable = document.getElementById('btn-toggle-table');
+    const filterBtns = document.querySelectorAll('.sticker-filter-btn');
+    const stickers = document.querySelectorAll('.sticker-item');
+
+    if (!stageContainer || !playground || !pouch) return;
+
+    let isPouchRipped = false;
+    let highestZ = 30;
+    let autoTriggered = false;
+
+    // Helper: Compute target coordinates responsive to viewport width
+    const getTargetPos = (stk, idx) => {
+        const isMobile = window.innerWidth <= 700;
+        if (isMobile) {
+            const col = idx % 2;
+            const row = Math.floor(idx / 2);
+            const totalRows = Math.ceil(stickers.length / 2);
+            const x = col === 0 ? '25%' : '75%';
+            const y = `${Math.round(5 + (row / Math.max(1, totalRows - 1)) * 89)}%`;
+            return { x, y };
+        }
+        return {
+            x: stk.dataset.targetX || stk.style.getPropertyValue('--x') || '50%',
+            y: stk.dataset.targetY || stk.style.getPropertyValue('--y') || '50%',
+        };
+    };
+
+    // Helper: Rip & Burst stickers from pouch
+    const ripAndBurst = () => {
+        if (isPouchRipped) return;
+        isPouchRipped = true;
+
+        pouch.classList.add('is-shaking');
+
+        setTimeout(() => {
+            pouch.classList.remove('is-shaking');
+            pouch.classList.add('is-ripped');
+            playground.classList.remove('is-sealed');
+
+            // Animate stickers bursting outward with staggered spring
+            stickers.forEach((stk, idx) => {
+                const pos = getTargetPos(stk, idx);
+                const rot = stk.style.getPropertyValue('--rot') || '0deg';
+
+                // Initial position at pouch center
+                stk.style.left = '50%';
+                stk.style.top = '50%';
+                stk.style.transform = 'translate(-50%, -50%) scale(0.1) rotate(0deg)';
+                stk.style.opacity = '0';
+                stk.style.transition = 'none';
+
+                // Force layout reflow
+                void stk.offsetWidth;
+
+                // Animate to target
+                const delay = 30 + idx * 24;
+                setTimeout(() => {
+                    stk.style.transition = 'left 0.75s cubic-bezier(0.18, 1.25, 0.35, 1), top 0.75s cubic-bezier(0.18, 1.25, 0.35, 1), transform 0.65s cubic-bezier(0.18, 1.25, 0.35, 1), opacity 0.3s ease';
+                    stk.style.left = pos.x;
+                    stk.style.top = pos.y;
+                    stk.style.transform = `translate(-50%, -50%) rotate(${rot})`;
+                    stk.style.opacity = '1';
+                }, delay);
+            });
+
+            // Cleanup transitions after burst settles so dragging is instantaneous
+            setTimeout(() => {
+                stickers.forEach((stk) => {
+                    stk.style.transition = 'transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.25s ease, opacity 0.3s ease, filter 0.3s ease';
+                });
+                pouch.classList.add('is-hidden');
+            }, 1000);
+        }, 320);
+    };
+
+    // Helper: Pack stickers back into the pouch
+    const packUp = () => {
+        isPouchRipped = false;
+        pouch.classList.remove('is-hidden', 'is-ripped', 'is-shaking');
+        pouch.style.display = 'flex';
+
+        stickers.forEach((stk) => {
+            stk.style.transition = 'left 0.5s cubic-bezier(0.4, 0, 0.2, 1), top 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s ease, opacity 0.3s ease';
+            stk.style.left = '50%';
+            stk.style.top = '50%';
+            stk.style.transform = 'translate(-50%, -50%) scale(0.05) rotate(0deg)';
+            stk.style.opacity = '0';
+        });
+
+        setTimeout(() => {
+            playground.classList.add('is-sealed');
+        }, 550);
+    };
+
+    // Helper: Re-scatter stickers randomly across the board
+    const reScatter = () => {
+        if (!isPouchRipped) {
+            ripAndBurst();
+            return;
+        }
+
+        const isMobile = window.innerWidth <= 700;
+        const rect = playground.getBoundingClientRect();
+        const padding = isMobile ? 24 : 45;
+        const availableW = Math.max(200, rect.width - padding * 2);
+        const availableH = Math.max(200, rect.height - padding * 2);
+
+        stickers.forEach((stk, idx) => {
+            let targetX, targetY;
+            if (isMobile) {
+                const col = idx % 2;
+                const row = Math.floor(idx / 2);
+                const totalRows = Math.ceil(stickers.length / 2);
+                const jitterX = Math.round((Math.random() - 0.5) * 20);
+                const jitterY = Math.round((Math.random() - 0.5) * 14);
+                targetX = `calc(${col === 0 ? '28%' : '72%'} + ${jitterX}px)`;
+                targetY = `calc(${Math.round(7 + (row / Math.max(1, totalRows - 1)) * 84)}% + ${jitterY}px)`;
+            } else {
+                targetX = `${Math.round(padding + Math.random() * availableW)}px`;
+                targetY = `${Math.round(padding + Math.random() * availableH)}px`;
+            }
+            const randomRot = Math.round((Math.random() * 22 - 11)) + 'deg';
+
+            stk.style.transition = 'left 0.6s cubic-bezier(0.18, 1.2, 0.35, 1), top 0.6s cubic-bezier(0.18, 1.2, 0.35, 1), transform 0.5s ease';
+            stk.style.left = targetX;
+            stk.style.top = targetY;
+            stk.style.setProperty('--rot', randomRot);
+            stk.style.transform = `translate(-50%, -50%) rotate(${randomRot})`;
+
+            setTimeout(() => {
+                stk.style.transition = 'transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.25s ease, opacity 0.3s ease, filter 0.3s ease';
+            }, 650);
+        });
+    };
+
+    // Pouch click
+    pouch.addEventListener('click', ripAndBurst);
+    pouch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            ripAndBurst();
+        }
+    });
+
+    // Toolbar buttons
+    if (btnBurst) btnBurst.addEventListener('click', reScatter);
+    if (btnPack) btnPack.addEventListener('click', packUp);
+
+    // Toggle table
+    if (btnToggleTable && skillsTable) {
+        btnToggleTable.addEventListener('click', () => {
+            const isTableVisible = !skillsTable.classList.contains('is-collapsed');
+            if (isTableVisible) {
+                skillsTable.classList.add('is-collapsed');
+                stageContainer.classList.remove('is-collapsed');
+                btnToggleTable.innerHTML = '<span class="btn-icon">☰</span> Table View';
+            } else {
+                skillsTable.classList.remove('is-collapsed');
+                stageContainer.classList.add('is-collapsed');
+                btnToggleTable.innerHTML = '<span class="btn-icon">✦</span> Sticker View';
+            }
+        });
+    }
+
+    // Category filters
+    filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+
+            const filter = btn.dataset.filter;
+
+            stickers.forEach((stk) => {
+                const cat = stk.dataset.cat;
+                if (filter === 'all' || cat === filter || cat === 'all') {
+                    stk.classList.remove('is-dimmed');
+                    stk.classList.add('is-highlighted');
+                    setTimeout(() => stk.classList.remove('is-highlighted'), 1200);
+                } else {
+                    stk.classList.add('is-dimmed');
+                    stk.classList.remove('is-highlighted');
+                }
+            });
+        });
+    });
+
+    // Drag & Drop Physics for all stickers (Pointer events for mouse + touch)
+    stickers.forEach((sticker) => {
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+        let stickerLeft = 0;
+        let stickerTop = 0;
+
+        const onPointerDown = (e) => {
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
+            isDragging = true;
+            sticker.classList.add('is-dragging');
+            sticker.style.zIndex = ++highestZ;
+
+            const rect = playground.getBoundingClientRect();
+            startX = e.clientX;
+            startY = e.clientY;
+
+            // Compute current pixel coords
+            const sRect = sticker.getBoundingClientRect();
+            stickerLeft = sRect.left - rect.left + sRect.width / 2;
+            stickerTop = sRect.top - rect.top + sRect.height / 2;
+
+            sticker.setPointerCapture(e.pointerId);
+            e.stopPropagation();
+        };
+
+        const onPointerMove = (e) => {
+            if (!isDragging) return;
+            const deltaX = e.clientX - startX;
+            const deltaY = e.clientY - startY;
+
+            const newX = stickerLeft + deltaX;
+            const newY = stickerTop + deltaY;
+
+            const pRect = playground.getBoundingClientRect();
+            const minX = 24;
+            const maxX = pRect.width - 24;
+            const minY = 24;
+            const maxY = pRect.height - 24;
+
+            const clampedX = Math.max(minX, Math.min(maxX, newX));
+            const clampedY = Math.max(minY, Math.min(maxY, newY));
+
+            sticker.style.left = `${clampedX}px`;
+            sticker.style.top = `${clampedY}px`;
+        };
+
+        const onPointerUp = (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            sticker.classList.remove('is-dragging');
+            try {
+                sticker.releasePointerCapture(e.pointerId);
+            } catch (_) {}
+        };
+
+        sticker.addEventListener('pointerdown', onPointerDown);
+        sticker.addEventListener('pointermove', onPointerMove);
+        sticker.addEventListener('pointerup', onPointerUp);
+        sticker.addEventListener('pointercancel', onPointerUp);
+    });
+
+    // Auto-burst when skills section scrolls into view
+    const skillsSection = document.getElementById('skills');
+    if (skillsSection && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting && !autoTriggered && !isPouchRipped) {
+                    autoTriggered = true;
+                    setTimeout(ripAndBurst, 500);
+                    observer.disconnect();
+                }
+            });
+        }, { threshold: 0.25 });
+
+        observer.observe(skillsSection);
+    }
+})();

@@ -212,15 +212,261 @@
         </section>
 
         <!-- ==========================================================================
-             SKILLS (EDITORIAL TABLE)
+             SKILLS (EDDY-INSPIRED INTERACTIVE STICKER PACK)
              ========================================================================== -->
-        <section id="skills" class="skills-section">
+        <section id="skills" class="skills-section" aria-label="Core Stack and Skills">
             <div class="section-label-strip">
-                <span class="tag-label">TOOLBOX</span>
-                <span class="tag-counter">(CORE STACK)</span>
+                <div class="strip-left">
+                    <span class="tag-label">TOOLBOX</span>
+                    <span class="tag-counter">(CORE STACK · STICKER PACK)</span>
+                </div>
+                <div class="sticker-pack-toolbar">
+                    <div class="sticker-filter-group" role="tablist" aria-label="Filter stickers">
+                        <button class="sticker-filter-btn is-active" data-filter="all">All (18)</button>
+                        <button class="sticker-filter-btn" data-filter="languages">Languages</button>
+                        <button class="sticker-filter-btn" data-filter="frameworks">Frameworks</button>
+                        <button class="sticker-filter-btn" data-filter="tools">Databases &amp; Tools</button>
+                    </div>
+                    <div class="sticker-action-group">
+                        <button class="sticker-tool-btn" id="btn-burst-stickers" title="Re-scatter stickers across board">
+                            <span class="btn-icon">✦</span> Re-scatter
+                        </button>
+                        <button class="sticker-tool-btn" id="btn-pack-stickers" title="Pack back into foil wrapper">
+                            <span class="btn-icon">⬚</span> Pack Up
+                        </button>
+                        <button class="sticker-tool-btn" id="btn-toggle-table" title="Toggle editorial table view">
+                            <span class="btn-icon">☰</span> Table View
+                        </button>
+                    </div>
+                </div>
             </div>
 
-            <div class="skills-table">
+            <!-- STICKER PACK INTERACTIVE STAGE -->
+            <div class="sticker-stage-container" id="sticker-stage-container">
+                <!-- FOIL SNACK WRAPPER POUCH (RIP-TO-OPEN) -->
+                <div class="sticker-pouch" id="sticker-pouch" role="button" tabindex="0" aria-label="Rip open Albert's Toolbox Sticker Pack">
+                    <!-- Top tear strip with zigzag teeth cut -->
+                    <div class="pouch-tear-strip" id="pouch-tear-strip">
+                        <div class="pouch-crimp-zigzag top"></div>
+                        <div class="pouch-tear-header">
+                            <span class="tear-brand">ALBERT RAFAEL</span>
+                            <span class="tear-pill-tag">DEV PACK</span>
+                        </div>
+                        <div class="pouch-perforated-line">
+                            <span class="tear-scissor">✂</span>
+                            <span class="tear-guide-text">CLICK TO RIP OPEN</span>
+                            <span class="tear-arrow">→</span>
+                        </div>
+                    </div>
+
+                    <!-- Main pouch body -->
+                    <div class="pouch-body" id="pouch-body">
+                        <div class="pouch-foil-shine"></div>
+                        <div class="pouch-mascot-eyes" aria-hidden="true">
+                            <span class="pouch-eye left"></span>
+                            <span class="pouch-eye right"></span>
+                        </div>
+                        <h3 class="pouch-title">TOOLBOX</h3>
+                        <div class="pouch-tagline">18 Coded Vinyl Tech Stickers</div>
+                        <div class="pouch-footer-bar">
+                            <span class="pouch-badge">PRODUCTION READY</span>
+                            <span class="pouch-count">CORE STACK</span>
+                        </div>
+                        <div class="pouch-crimp-zigzag bottom"></div>
+                        <div class="pouch-hover-hint">✦ CLICK TO RIP OPEN ✦</div>
+                    </div>
+                </div>
+
+                <!-- STICKER PLAYGROUND (BOARD) -->
+                <div class="sticker-playground is-sealed" id="sticker-playground" aria-live="polite">
+                    <!-- 01. Python -->
+                    <div class="sticker-item stk-python" data-cat="languages" data-name="Python" style="--rot: -4deg; --x: 8%; --y: 12%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="stk-badge-num">01</div>
+                        <div class="stk-main-text">Python</div>
+                        <div class="stk-sub-code">def solve():</div>
+                    </div>
+
+                    <!-- 02. Laravel -->
+                    <div class="sticker-item stk-laravel" data-cat="frameworks" data-name="Laravel" style="--rot: 5deg; --x: 27%; --y: 10%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="stk-pill-accent">v11.x</div>
+                        <div class="stk-main-text">Laravel</div>
+                        <div class="stk-sub-code">artisan // php</div>
+                    </div>
+
+                    <!-- 03. JavaScript -->
+                    <div class="sticker-item stk-js" data-cat="languages" data-name="JavaScript" style="--rot: -6deg; --x: 48%; --y: 14%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="stk-js-square">JS</div>
+                        <div class="stk-content-wrap">
+                            <div class="stk-main-text">JavaScript</div>
+                            <div class="stk-sub-code">console.log("ready")</div>
+                        </div>
+                    </div>
+
+                    <!-- 04. REST APIs (Iridescent Holographic) -->
+                    <div class="sticker-item stk-rest stk-holo" data-cat="frameworks" data-name="REST APIs" style="--rot: 3deg; --x: 72%; --y: 8%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="stk-holo-sheen"></div>
+                        <div class="stk-tag-row">
+                            <span class="stk-arrow-tag">→ 200 OK</span>
+                            <span class="stk-micro-tag">JSON</span>
+                        </div>
+                        <div class="stk-main-text">REST APIs</div>
+                        <div class="stk-sub-code">ENDPOINT // SCALE</div>
+                    </div>
+
+                    <!-- 05. MySQL -->
+                    <div class="sticker-item stk-mysql" data-cat="tools" data-name="MySQL" style="--rot: 7deg; --x: 5%; --y: 42%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="stk-badge-circle">02</div>
+                        <div class="stk-main-text">MySQL</div>
+                        <div class="stk-sub-code">RELATIONAL DB</div>
+                    </div>
+
+                    <!-- 06. PHP -->
+                    <div class="sticker-item stk-php" data-cat="languages" data-name="PHP" style="--rot: -3deg; --x: 23%; --y: 38%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="stk-php-tag">&lt;?php</div>
+                        <div class="stk-main-text">PHP 8.x</div>
+                        <div class="stk-sub-code">echo $skill;</div>
+                    </div>
+
+                    <!-- 07. Flask (Speech Bubble) -->
+                    <div class="sticker-item stk-flask stk-bubble" data-cat="frameworks" data-name="Flask" style="--rot: 4deg; --x: 42%; --y: 44%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="stk-bubble-tail"></div>
+                        <div class="stk-bubble-text">from flask import Flask</div>
+                        <div class="stk-bubble-brand">Flask · Python</div>
+                    </div>
+
+                    <!-- 08. Git & GitHub (Minimal Jet Black Pill) -->
+                    <div class="sticker-item stk-git" data-cat="tools" data-name="Git & GitHub" style="--rot: -5deg; --x: 68%; --y: 36%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="stk-git-icon">⎇</div>
+                        <div class="stk-content-wrap">
+                            <div class="stk-main-text">Git &amp; GitHub</div>
+                            <div class="stk-sub-code">git push origin main</div>
+                        </div>
+                    </div>
+
+                    <!-- 09. C++ (Hexagon) -->
+                    <div class="sticker-item stk-cpp" data-cat="languages" data-name="C++" style="--rot: 6deg; --x: 88%; --y: 32%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="stk-hex-mem">0xCPP</div>
+                        <div class="stk-main-text">C++</div>
+                        <div class="stk-sub-code">Pointers &amp; STL</div>
+                    </div>
+
+                    <!-- 10. PostgreSQL -->
+                    <div class="sticker-item stk-postgres" data-cat="tools" data-name="PostgreSQL" style="--rot: -7deg; --x: 7%; --y: 70%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="stk-badge-num">03</div>
+                        <div class="stk-main-text">PostgreSQL</div>
+                        <div class="stk-sub-code">ACID · JSONB</div>
+                    </div>
+
+                    <!-- 11. Java -->
+                    <div class="sticker-item stk-java" data-cat="languages" data-name="Java" style="--rot: 4deg; --x: 28%; --y: 68%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="stk-java-cup">☕ JVM</div>
+                        <div class="stk-main-text">Java</div>
+                        <div class="stk-sub-code">Enterprise OOP</div>
+                    </div>
+
+                    <!-- 12. Blade (Starburst) -->
+                    <div class="sticker-item stk-blade stk-starburst" data-cat="frameworks" data-name="Blade" style="--rot: -8deg; --x: 47%; --y: 72%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="starburst-inner">
+                            <span class="stk-star-mini">@blade</span>
+                            <span class="stk-star-title">Blade</span>
+                            <span class="stk-star-sub">Templates</span>
+                        </div>
+                    </div>
+
+                    <!-- 13. Pandas -->
+                    <div class="sticker-item stk-pandas" data-cat="frameworks" data-name="Pandas" style="--rot: 5deg; --x: 65%; --y: 66%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="stk-tag-mini">pd.DataFrame</div>
+                        <div class="stk-main-text">Pandas</div>
+                        <div class="stk-sub-code">DATA &amp; ANALYSIS</div>
+                    </div>
+
+                    <!-- 14. Vercel -->
+                    <div class="sticker-item stk-vercel" data-cat="tools" data-name="Vercel" style="--rot: -4deg; --x: 84%; --y: 64%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="stk-vercel-triangle">▲</div>
+                        <div class="stk-main-text">Vercel</div>
+                        <div class="stk-sub-code">Instant Deploy</div>
+                    </div>
+
+                    <!-- 15. HTML5 & CSS3 -->
+                    <div class="sticker-item stk-htmlcss" data-cat="frameworks" data-name="HTML5 / CSS3" style="--rot: 3deg; --x: 14%; --y: 88%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="stk-pill-accent">&lt;/&gt;</div>
+                        <div class="stk-main-text">HTML5 / CSS3</div>
+                        <div class="stk-sub-code">FLEX · GRID · MOTION</div>
+                    </div>
+
+                    <!-- 16. SQL -->
+                    <div class="sticker-item stk-sql" data-cat="languages" data-name="SQL" style="--rot: -6deg; --x: 38%; --y: 92%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="stk-sub-code">SELECT * FROM skills;</div>
+                        <div class="stk-main-text">SQL</div>
+                    </div>
+
+                    <!-- 17. SQL Server -->
+                    <div class="sticker-item stk-sqlserver" data-cat="tools" data-name="SQL Server" style="--rot: 5deg; --x: 58%; --y: 90%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="stk-badge-num">MS</div>
+                        <div class="stk-main-text">SQL Server</div>
+                        <div class="stk-sub-code">T-SQL // PROCEDURES</div>
+                    </div>
+
+                    <!-- 18. Laragon -->
+                    <div class="sticker-item stk-laragon" data-cat="tools" data-name="Laragon" style="--rot: -3deg; --x: 79%; --y: 86%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="stk-tag-mini">⚡ FAST LOCAL</div>
+                        <div class="stk-main-text">Laragon</div>
+                        <div class="stk-sub-code">ISOLATED WAMP</div>
+                    </div>
+
+                    <!-- ACCENT STICKER 1: Green Ruler (Eddy style) -->
+                    <div class="sticker-item stk-ruler" data-cat="all" style="--rot: -2deg; --x: 35%; --y: 2%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="ruler-marks">
+                            <span>|'''|'''|'''|'''|'''|'''|</span>
+                        </div>
+                        <div class="ruler-info">48.0 mm · 2024 — 2026 Codebase Scale</div>
+                    </div>
+
+                    <!-- ACCENT STICKER 2: Dark Quote Pill (Eddy style) -->
+                    <div class="sticker-item stk-quote" data-cat="all" style="--rot: 4deg; --x: 55%; --y: 28%;">
+                        <div class="sticker-peel-corner"></div>
+                        <span class="quote-arrow">→</span>
+                        <span class="quote-text">Exact, not plausible. Solved.</span>
+                    </div>
+
+                    <!-- ACCENT STICKER 3: Cute 3D Block Mascot (Eddy style) -->
+                    <div class="sticker-item stk-block" data-cat="all" style="--rot: 8deg; --x: 2%; --y: 26%;">
+                        <div class="sticker-peel-corner"></div>
+                        <div class="block-isometric">
+                            <span class="block-eye"></span>
+                            <span class="block-eye"></span>
+                        </div>
+                        <div class="block-caption">PROD READY</div>
+                    </div>
+                </div>
+
+                <!-- DRAG HINT FLOATING PILL -->
+                <div class="sticker-stage-hint">
+                    <span>✦ DRAG &amp; PEEL STICKERS · CRAFTED WITH PHYSICS</span>
+                </div>
+            </div>
+
+            <!-- ACCESSIBLE EDITORIAL TABLE (COLLAPSIBLE / ALTERNATIVE) -->
+            <div class="skills-table is-collapsed" id="skills-table" aria-hidden="true">
                 <div class="skills-row">
                     <div class="skill-category">Languages</div>
                     <div class="skill-items">Python, PHP, JavaScript, Java, C++, SQL</div>

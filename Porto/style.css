@@ -693,16 +693,882 @@ canvas.badge-canvas:active {
 }
 
 /* ==========================================================================
-   SKILLS SECTION (TABLE)
+   SKILLS SECTION (EDDY STICKER PACK & EDITORIAL TABLE)
    ========================================================================== */
-.skills-section,
-.certs-section {
+.skills-section {
     padding: 40px 0 100px;
+    position: relative;
 }
 
+.skills-section .section-label-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.strip-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Sticker Pack Toolbar */
+.sticker-pack-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.sticker-filter-group {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+}
+
+.sticker-filter-btn {
+    background: transparent;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.sticker-filter-btn:hover {
+    color: var(--text);
+}
+
+.sticker-filter-btn.is-active {
+    background: var(--text);
+    color: var(--bg);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.sticker-action-group {
+    display: inline-flex;
+    gap: 8px;
+}
+
+.sticker-tool-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.sticker-tool-btn:hover {
+    background: var(--border);
+    transform: translateY(-1px);
+}
+
+.sticker-tool-btn .btn-icon {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   STICKER STAGE CONTAINER & EDDY PACK FOIL WRAPPER
+   ========================================================================== */
+.sticker-stage-container {
+    margin: 0 var(--page-gutter);
+    min-height: 600px;
+    position: relative;
+    background: radial-gradient(circle at 50% 50%, var(--surface) 0%, var(--bg) 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 20px rgba(0, 0, 0, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    touch-action: pan-y;
+}
+
+.sticker-stage-container.is-collapsed {
+    display: none;
+}
+
+/* Subtle grid lines background */
+.sticker-stage-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 32px 32px;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+/* Foil Snack Wrapper Pouch */
+.sticker-pouch {
+    position: absolute;
+    width: 250px;
+    height: 330px;
+    z-index: 30;
+    cursor: pointer;
+    filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.28));
+    transition: transform 0.3s cubic-bezier(0.18, 1.25, 0.35, 1), filter 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    animation: pouchIdleFloat 4s ease-in-out infinite;
+}
+
+.sticker-pouch:hover {
+    transform: scale(1.04) rotate(-1deg);
+    filter: drop-shadow(0 26px 45px rgba(255, 87, 34, 0.35));
+}
+
+@keyframes pouchIdleFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+.sticker-pouch.is-shaking {
+    animation: pouchAnticipation 0.35s ease-in-out infinite !important;
+}
+
+@keyframes pouchAnticipation {
+    0%, 100% { transform: scale(1.05) rotate(-2deg); }
+    50% { transform: scale(1.08) rotate(2deg); }
+}
+
+/* Zigzag crimped edge */
+.pouch-crimp-zigzag {
+    height: 12px;
+    width: 100%;
+    background-color: #d84315;
+    clip-path: polygon(
+        0% 0%, 4% 100%, 8% 0%, 12% 100%, 16% 0%, 20% 100%, 24% 0%, 28% 100%, 32% 0%, 36% 100%,
+        40% 0%, 44% 100%, 48% 0%, 52% 100%, 56% 0%, 60% 100%, 64% 0%, 68% 100%, 72% 0%, 76% 100%,
+        80% 0%, 84% 100%, 88% 0%, 92% 100%, 96% 0%, 100% 100%, 100% 0%
+    );
+}
+
+.pouch-crimp-zigzag.bottom {
+    clip-path: polygon(
+        0% 100%, 4% 0%, 8% 100%, 12% 0%, 16% 100%, 20% 0%, 24% 100%, 28% 0%, 32% 100%, 36% 0%,
+        40% 100%, 44% 0%, 48% 100%, 52% 0%, 56% 100%, 60% 0%, 64% 100%, 68% 0%, 72% 100%, 76% 0%,
+        80% 100%, 84% 0%, 88% 100%, 92% 0%, 96% 100%, 100% 0%, 100% 100%
+    );
+}
+
+/* Top tear strip */
+.pouch-tear-strip {
+    position: relative;
+    background: linear-gradient(135deg, #ff6e40 0%, #ff5722 50%, #e64a19 100%);
+    padding: 8px 14px 10px;
+    color: #fff;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.7);
+    transform-origin: bottom right;
+    transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease;
+}
+
+.pouch-tear-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-bottom: 4px;
+}
+
+.tear-pill-tag {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.pouch-perforated-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    opacity: 0.95;
+}
+
+/* Main pouch body */
+.pouch-body {
+    flex: 1;
+    position: relative;
+    background: linear-gradient(160deg, #ff5722 0%, #f4511e 60%, #e64a19 100%);
+    padding: 20px 18px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    color: #ffffff;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.5s ease, opacity 0.4s ease;
+}
+
+.pouch-foil-shine {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent 40%, rgba(255, 255, 255, 0.2) 50%, transparent 60%);
+    pointer-events: none;
+    animation: foilShine 5s linear infinite;
+}
+
+@keyframes foilShine {
+    0% { transform: translateY(-50%) rotate(25deg); }
+    100% { transform: translateY(50%) rotate(25deg); }
+}
+
+.pouch-mascot-eyes {
+    display: flex;
+    gap: 12px;
+    margin: 12px 0 8px;
+}
+
+.pouch-eye {
+    width: 14px;
+    height: 24px;
+    background: #111111;
+    border-radius: 999px;
+}
+
+.pouch-title {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    margin: 0;
+    line-height: 1;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.pouch-tagline {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    opacity: 0.9;
+    margin-top: 4px;
+}
+
+.pouch-footer-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    opacity: 0.8;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    padding-top: 8px;
+    margin-top: 16px;
+}
+
+.pouch-hover-hint {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-top: 8px;
+    animation: hintPulse 2s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.06); opacity: 1; }
+}
+
+/* Pouch ripped state */
+.sticker-pouch.is-ripped .pouch-tear-strip {
+    transform: translate(95px, -85px) rotate(26deg);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sticker-pouch.is-ripped .pouch-body {
+    transform: translateY(70px) scale(0.85);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sticker-pouch.is-hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   STICKER PLAYGROUND & VINYL DIE-CUT STICKERS
+   ========================================================================== */
+.sticker-playground {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+}
+
+/* Individual Sticker Item */
+.sticker-item {
+    position: absolute;
+    left: var(--x, 50%);
+    top: var(--y, 50%);
+    transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+    width: max-content;
+    white-space: nowrap;
+    box-sizing: border-box;
+    border: 3.5px solid #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.1);
+    padding: 10px 14px;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: inherit;
+    transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.25s ease, opacity 0.3s ease, filter 0.3s ease;
+    will-change: transform, left, top;
+}
+
+/* Peel corner */
+.sticker-peel-corner {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(135deg, transparent 50%, rgba(255, 255, 255, 0.95) 50%);
+    box-shadow: -2px 2px 4px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    border-top-right-radius: 12px;
+}
+
+.sticker-item:hover .sticker-peel-corner {
+    opacity: 1;
+    transform: translate(2px, -2px);
+}
+
+/* Hover 3D peel & float */
+.sticker-item:hover {
+    transform: translate(-50%, -58%) scale(1.08) rotate(var(--rot, 0deg)) perspective(600px) rotateX(6deg) rotateY(-4deg);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24), 0 6px 14px rgba(0, 0, 0, 0.14);
+    z-index: 50;
+}
+
+/* Active dragging */
+.sticker-item.is-dragging {
+    cursor: grabbing !important;
+    transform: translate(-50%, -50%) scale(1.15) rotate(calc(var(--rot, 0deg) + 4deg)) !important;
+    box-shadow: 0 28px 52px rgba(0, 0, 0, 0.32), 0 10px 20px rgba(0, 0, 0, 0.2) !important;
+    z-index: 1000 !important;
+    transition: none !important;
+}
+
+/* Initial Sealed State */
+.sticker-playground.is-sealed .sticker-item {
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) scale(0.05) rotate(0deg) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Dimmed when filtered out */
+.sticker-item.is-dimmed {
+    opacity: 0.15 !important;
+    filter: grayscale(85%) blur(0.5px);
+    pointer-events: none !important;
+    transform: translate(-50%, -50%) scale(0.92) !important;
+}
+
+.sticker-item.is-highlighted {
+    animation: stkSpotlight 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes stkSpotlight {
+    0% { transform: translate(-50%, -50%) scale(1.04) rotate(var(--rot, 0deg)); }
+    100% { transform: translate(-50%, -50%) scale(1.1) rotate(var(--rot, 0deg)); }
+}
+
+/* Text inside stickers */
+.stk-main-text {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+}
+
+.stk-sub-code {
+    font-size: 10px;
+    font-weight: 500;
+    opacity: 0.8;
+    letter-spacing: 0.02em;
+    font-family: monospace;
+}
+
+/* SPECIFIC STICKER PALETTES */
+.stk-python {
+    background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+    color: #ffffff;
+    border-radius: 999px;
+}
+
+.stk-badge-num {
+    font-size: 11px;
+    font-weight: 800;
+    background: #fbbf24;
+    color: #0f172a;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stk-laravel {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: #ffffff;
+    border-radius: 999px;
+}
+
+.stk-pill-accent {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.stk-js {
+    background: #facc15;
+    color: #0f172a;
+    border-radius: 12px;
+}
+
+.stk-js-square {
+    font-size: 16px;
+    font-weight: 900;
+    background: #0f172a;
+    color: #facc15;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* Holographic Shimmer Foil Sticker (REST APIs) */
+.stk-rest.stk-holo {
+    background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 50%, #84fab0 100%);
+    color: #1e1b4b;
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+.stk-holo-sheen {
+    position: absolute;
+    inset: -50%;
+    background: linear-gradient(45deg, transparent 40%, rgba(255, 255, 255, 0.45) 50%, transparent 60%);
+    animation: foilShine 4s infinite linear;
+    pointer-events: none;
+}
+
+.stk-tag-row {
+    display: flex;
+    gap: 6px;
+}
+
+.stk-arrow-tag {
+    background: #1e1b4b;
+    color: #84fab0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.stk-micro-tag {
+    background: rgba(30, 27, 75, 0.15);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.stk-mysql {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    border-radius: 999px;
+}
+
+.stk-badge-circle {
+    font-size: 11px;
+    font-weight: 800;
+    background: #ffffff;
+    color: #0284c7;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stk-php {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    color: #ffffff;
+    border-radius: 12px;
+}
+
+.stk-php-tag {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: monospace;
+    font-weight: 700;
+}
+
+/* Speech Bubble (Flask) */
+.stk-flask.stk-bubble {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 16px;
+    position: relative;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: max-content;
+    white-space: nowrap;
+    padding: 8px 14px 10px;
+}
+
+.stk-bubble-tail {
+    position: absolute;
+    bottom: -10px;
+    left: 20px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid #ffffff;
+}
+
+.stk-bubble-text {
+    font-size: 11px;
+    font-family: monospace;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.stk-bubble-brand {
+    font-size: 10px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.stk-git {
+    background: #18181b;
+    color: #ffffff;
+    border-radius: 999px;
+}
+
+.stk-git-icon {
+    font-size: 14px;
+    background: #27272a;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stk-cpp {
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    color: #ffffff;
+    border-radius: 14px;
+}
+
+.stk-hex-mem {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-family: monospace;
+    font-weight: 700;
+}
+
+.stk-postgres {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border-radius: 999px;
+}
+
+.stk-postgres .stk-badge-num {
+    background: #ffffff;
+    color: #1d4ed8;
+}
+
+.stk-java {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    color: #ffffff;
+    border-radius: 999px;
+}
+
+.stk-java-cup {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* Starburst (Blade) */
+.stk-blade.stk-starburst {
+    background: #ff5722;
+    color: #ffffff;
+    border-radius: 50%;
+    width: 90px;
+    height: 90px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.starburst-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.stk-star-mini {
+    font-size: 9px;
+    font-family: monospace;
+    opacity: 0.9;
+}
+
+.stk-star-title {
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.stk-star-sub {
+    font-size: 9px;
+    text-transform: uppercase;
+    font-weight: 700;
+    opacity: 0.9;
+}
+
+.stk-pandas {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    color: #ffffff;
+    border-radius: 12px;
+}
+
+.stk-tag-mini {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-family: monospace;
+    font-weight: 700;
+}
+
+.stk-vercel {
+    background: #000000;
+    color: #ffffff;
+    border-radius: 12px;
+}
+
+.stk-vercel-triangle {
+    font-size: 14px;
+}
+
+.stk-htmlcss {
+    background: linear-gradient(135deg, #ea580c 0%, #0284c7 100%);
+    color: #ffffff;
+    border-radius: 999px;
+}
+
+.stk-sql {
+    background: #09090b;
+    color: #ffffff;
+    border-radius: 12px;
+}
+
+.stk-sqlserver {
+    background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+    color: #ffffff;
+    border-radius: 999px;
+}
+
+.stk-sqlserver .stk-badge-num {
+    background: #ffffff;
+    color: #be123c;
+}
+
+.stk-laragon {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    border-radius: 12px;
+}
+
+/* ACCENT STICKERS (Eddy Inspiration) */
+.stk-ruler {
+    background: #16a34a;
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 6px 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.ruler-marks {
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    opacity: 0.85;
+}
+
+.ruler-info {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.stk-quote {
+    background: #18181b;
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 8px 16px;
+}
+
+.quote-arrow {
+    color: #38bdf8;
+    font-weight: 800;
+}
+
+.quote-text {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.stk-block {
+    background: #f97316;
+    color: #ffffff;
+    border-radius: 10px;
+    flex-direction: column;
+    padding: 8px 12px;
+    gap: 4px;
+}
+
+.block-isometric {
+    display: flex;
+    gap: 6px;
+}
+
+.block-eye {
+    width: 6px;
+    height: 10px;
+    background: #000000;
+    border-radius: 999px;
+}
+
+.block-caption {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+}
+
+/* Floating Drag Hint */
+.sticker-stage-hint {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(20, 20, 20, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    pointer-events: none;
+    z-index: 15;
+    white-space: nowrap;
+}
+
+/* Dark Theme Overrides for Sticker Pack */
+body.dark .sticker-stage-container {
+    background: radial-gradient(circle at 50% 50%, #18181b 0%, #09090b 100%);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+body.dark .sticker-stage-container::before {
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+body.dark .sticker-item {
+    border-color: #ffffff;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 3px 6px rgba(0, 0, 0, 0.35);
+}
+
+body.dark .sticker-item:hover {
+    box-shadow: 0 20px 42px rgba(0, 0, 0, 0.75), 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+/* Standard Editorial Table (Collapsible) */
 .skills-table {
     display: flex;
     flex-direction: column;
+    margin-top: 16px;
+}
+
+.skills-table.is-collapsed {
+    display: none;
 }
 
 .skills-row {
@@ -1717,10 +2583,82 @@ body.dark .sound-loader {
     .submit-btn {
         width: 100%;
     }
+
+    .skills-section .section-label-strip {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .sticker-pack-toolbar {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .sticker-stage-container {
+        min-height: 720px;
+    }
+
+    .sticker-item {
+        padding: 5px 9px;
+        border-width: 2.5px;
+        gap: 6px;
+    }
+
+    .stk-main-text {
+        font-size: 10.5px;
+    }
+
+    .stk-sub-code {
+        font-size: 8px;
+    }
+
+    .stk-badge-num {
+        width: 18px;
+        height: 18px;
+        font-size: 9.5px;
+    }
+
+    .stk-js-square {
+        font-size: 12px;
+        padding: 1px 4px;
+    }
+
+    .stk-blade.stk-starburst {
+        width: 62px;
+        height: 62px;
+    }
+
+    .stk-star-title {
+        font-size: 11px;
+    }
+
+    .stk-star-mini,
+    .stk-star-sub {
+        font-size: 8px;
+    }
+
+    .sticker-pouch {
+        width: 210px;
+        height: 280px;
+    }
+
+    .pouch-title {
+        font-size: 26px;
+    }
 }
 
 @media (max-width: 520px) {
     .btn-more-nav {
         display: none;
+    }
+
+    .sticker-filter-group {
+        overflow-x: auto;
+        max-width: 100%;
+    }
+
+    .sticker-stage-container {
+        min-height: 720px;
     }
 }
