@@ -624,10 +624,6 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
     const stageContainer = document.getElementById('sticker-stage-container');
     const playground = document.getElementById('sticker-playground');
     const pouch = document.getElementById('sticker-pouch');
-    const skillsTable = document.getElementById('skills-table');
-    const btnBurst = document.getElementById('btn-burst-stickers');
-    const btnPack = document.getElementById('btn-pack-stickers');
-    const btnToggleTable = document.getElementById('btn-toggle-table');
     const filterBtns = document.querySelectorAll('.sticker-filter-btn');
     const stickers = document.querySelectorAll('.sticker-item');
 
@@ -824,26 +820,6 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
             ripAndBurst();
         }
     });
-
-    // Toolbar buttons
-    if (btnBurst) btnBurst.addEventListener('click', reScatter);
-    if (btnPack) btnPack.addEventListener('click', packUp);
-
-    // Toggle table
-    if (btnToggleTable && skillsTable) {
-        btnToggleTable.addEventListener('click', () => {
-            const isTableVisible = !skillsTable.classList.contains('is-collapsed');
-            if (isTableVisible) {
-                skillsTable.classList.add('is-collapsed');
-                stageContainer.classList.remove('is-collapsed');
-                btnToggleTable.innerHTML = '<span class="btn-icon">☰</span> Table View';
-            } else {
-                skillsTable.classList.remove('is-collapsed');
-                stageContainer.classList.add('is-collapsed');
-                btnToggleTable.innerHTML = '<span class="btn-icon">✦</span> Sticker View';
-            }
-        });
-    }
 
     // Category filters
     filterBtns.forEach((btn) => {
