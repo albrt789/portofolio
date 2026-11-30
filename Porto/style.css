@@ -791,37 +791,79 @@ canvas.badge-canvas:active {
     pointer-events: none;
 }
 
-/* Foil Snack Wrapper Pouch */
+/* Foil Snack Wrapper Pouch (Eddy Sticker Pack Inspired) */
 .sticker-pouch {
     position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
     width: 250px;
-    height: 330px;
+    height: 340px;
     z-index: 30;
     cursor: pointer;
-    filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.28));
-    transition: transform 0.3s cubic-bezier(0.18, 1.25, 0.35, 1), filter 0.3s ease;
+    perspective: 1000px;
+    filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.35));
+    transition: transform 0.35s cubic-bezier(0.18, 1.25, 0.35, 1), filter 0.35s ease;
     display: flex;
     flex-direction: column;
     animation: pouchIdleFloat 4s ease-in-out infinite;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 .sticker-pouch:hover {
-    transform: scale(1.04) rotate(-1deg);
-    filter: drop-shadow(0 26px 45px rgba(255, 87, 34, 0.35));
+    transform: translate(-50%, -50%) scale(1.03) rotate(-1deg);
+    filter: drop-shadow(0 28px 45px rgba(255, 77, 30, 0.38));
 }
 
 @keyframes pouchIdleFloat {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-8px) rotate(1deg); }
+    0%, 100% { transform: translate(-50%, -50%) translateY(0) rotate(0deg); }
+    50% { transform: translate(-50%, -50%) translateY(-8px) rotate(0.8deg); }
 }
 
 .sticker-pouch.is-shaking {
-    animation: pouchAnticipation 0.35s ease-in-out infinite !important;
+    animation: pouchAnticipation 0.32s ease-in-out infinite !important;
 }
 
 @keyframes pouchAnticipation {
-    0%, 100% { transform: scale(1.05) rotate(-2deg); }
-    50% { transform: scale(1.08) rotate(2deg); }
+    0%, 100% { transform: translate(-50%, -50%) scale(1.04) rotate(-2deg); }
+    50% { transform: translate(-50%, -50%) scale(1.07) rotate(2deg); }
+}
+
+/* Foil Sheen & Vertical Glare */
+.pouch-foil-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 8;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(255, 255, 255, 0.08) 6%,
+        transparent 16%,
+        transparent 84%,
+        rgba(0, 0, 0, 0.08) 96%,
+        rgba(0, 0, 0, 0.2) 100%
+    );
+    border-radius: 6px;
+}
+
+/* Top & Bottom Crimp Seal Lines */
+.pouch-crimp-seal-line {
+    height: 10px;
+    width: 100%;
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.08) 0px,
+        rgba(0, 0, 0, 0.08) 2px,
+        rgba(255, 255, 255, 0.12) 2px,
+        rgba(255, 255, 255, 0.12) 4px
+    );
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.pouch-crimp-seal-line.bottom-seal {
+    margin-top: auto;
 }
 
 /* Zigzag crimped edge */
@@ -847,165 +889,144 @@ canvas.badge-canvas:active {
 /* Top tear strip */
 .pouch-tear-strip {
     position: relative;
-    background: linear-gradient(135deg, #ff6e40 0%, #ff5722 50%, #e64a19 100%);
-    padding: 8px 14px 10px;
-    color: #fff;
-    border-top-left-radius: 8px;
-    border-top-right-radius: 8px;
-    border-bottom: 2px dashed rgba(255, 255, 255, 0.7);
-    transform-origin: bottom right;
-    transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease;
+    width: 100%;
+    background: #ff4d1e;
+    transform-origin: 90% 100%;
+    transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.25, 1), opacity 0.45s ease;
+    z-index: 6;
 }
 
-.pouch-tear-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    margin-bottom: 4px;
+.pouch-tear-notch {
+    position: absolute;
+    left: -2px;
+    bottom: -6px;
+    width: 8px;
+    height: 12px;
+    background: transparent;
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
 }
 
-.tear-pill-tag {
-    background: rgba(0, 0, 0, 0.25);
-    padding: 2px 6px;
-    border-radius: 4px;
-}
-
-.pouch-perforated-line {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    opacity: 0.95;
+/* Exposed silver foil lining upon rip */
+.pouch-inner-mouth {
+    position: absolute;
+    top: 22px;
+    left: 4px;
+    right: 4px;
+    height: 16px;
+    background: linear-gradient(180deg, #b0b0b0 0%, #ffffff 40%, #e0e0e0 100%);
+    clip-path: polygon(
+        0% 100%, 5% 30%, 10% 90%, 15% 20%, 20% 85%, 25% 15%, 30% 90%, 35% 25%, 40% 80%,
+        45% 10%, 50% 90%, 55% 20%, 60% 85%, 65% 15%, 70% 95%, 75% 25%, 80% 85%, 85% 15%,
+        90% 80%, 95% 20%, 100% 100%
+    );
+    opacity: 0;
+    z-index: 4;
+    transition: opacity 0.25s ease;
 }
 
 /* Main pouch body */
 .pouch-body {
     flex: 1;
     position: relative;
-    background: linear-gradient(160deg, #ff5722 0%, #f4511e 60%, #e64a19 100%);
-    padding: 20px 18px 12px;
+    background: #ff4d1e;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: space-between;
-    color: #ffffff;
-    border-bottom-left-radius: 8px;
-    border-bottom-right-radius: 8px;
+    align-items: stretch;
+    box-sizing: border-box;
     overflow: hidden;
-    transition: transform 0.5s ease, opacity 0.4s ease;
+    z-index: 5;
+    transition: transform 0.6s cubic-bezier(0.18, 0.9, 0.32, 1), box-shadow 0.6s ease, opacity 0.5s ease;
 }
 
-.pouch-foil-shine {
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: linear-gradient(45deg, transparent 40%, rgba(255, 255, 255, 0.2) 50%, transparent 60%);
-    pointer-events: none;
-    animation: foilShine 5s linear infinite;
+/* Brand label (lowercase, bold sans like eddy) */
+.pouch-brand {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #111111;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    text-transform: lowercase;
+    margin: 18px 0 0 20px;
+    user-select: none;
 }
 
-@keyframes foilShine {
-    0% { transform: translateY(-50%) rotate(25deg); }
-    100% { transform: translateY(50%) rotate(25deg); }
-}
-
+/* Mascot Eyes (two black vertical pills) */
 .pouch-mascot-eyes {
     display: flex;
+    justify-content: center;
+    align-items: center;
     gap: 12px;
-    margin: 12px 0 8px;
+    margin: 32px 0 28px;
 }
 
 .pouch-eye {
     width: 14px;
-    height: 24px;
+    height: 32px;
     background: #111111;
     border-radius: 999px;
 }
 
-.pouch-title {
-    font-size: 32px;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    margin: 0;
-    line-height: 1;
-    color: #ffffff;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-}
-
-.pouch-tagline {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    opacity: 0.9;
-    margin-top: 4px;
-}
-
+/* Footer text labels */
 .pouch-footer-bar {
-    width: 100%;
     display: flex;
     justify-content: space-between;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    opacity: 0.8;
-    border-top: 1px solid rgba(255, 255, 255, 0.25);
-    padding-top: 8px;
-    margin-top: 16px;
-}
-
-.pouch-hover-hint {
+    align-items: center;
+    padding: 0 20px 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    background: rgba(0, 0, 0, 0.3);
-    padding: 5px 12px;
-    border-radius: 999px;
-    margin-top: 8px;
-    animation: hintPulse 2s ease-in-out infinite;
+    font-weight: 600;
+    color: #111111;
+    opacity: 0.82;
+    text-transform: lowercase;
+    letter-spacing: -0.01em;
 }
 
-@keyframes hintPulse {
-    0%, 100% { transform: scale(1); opacity: 0.9; }
-    50% { transform: scale(1.06); opacity: 1; }
-}
-
-/* Pouch ripped state: top strip tears off, body stays centered for stickers to orbit */
+/* Pouch ripped state: top strip tears diagonally, inner silver mouth exposes */
 .sticker-pouch.is-ripped .pouch-tear-strip {
-    transform: translate(95px, -85px) rotate(26deg);
+    transform: translate(65px, -80px) rotate(34deg) scale(0.92);
     opacity: 0;
     pointer-events: none;
 }
 
-.sticker-pouch.is-ripped .pouch-body {
-    transform: translateY(4px) perspective(800px) rotateX(6deg) rotateY(-3deg);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
-    pointer-events: none;
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
+.sticker-pouch.is-ripped .pouch-inner-mouth {
+    opacity: 1;
+}
+
+/* Leaning 3D Pouch State (matches Eddy frames 80-90) */
+.sticker-pouch.is-leaning {
+    transform: translate(-50%, -50%) perspective(900px) rotateX(16deg) rotateY(-8deg) scale(0.96) !important;
+    filter: drop-shadow(0 30px 48px rgba(0, 0, 0, 0.42));
 }
 
 /* Pouch dissolving state: sinks down and fades away after orbit */
-.sticker-pouch.is-dissolving .pouch-body {
-    transform: translateY(75px) scale(0.85);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+.sticker-pouch.is-dissolving {
+    transform: translate(-50%, -50%) perspective(900px) translateY(85px) rotateX(24deg) scale(0.8) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.55s ease !important;
 }
 
 .sticker-pouch.is-hidden {
     display: none !important;
 }
 
+/* Micro-confetti sparkles emitted during eruption */
+.pouch-confetti-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 38;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+    transition: transform 0.85s cubic-bezier(0.15, 0.85, 0.35, 1.1), opacity 0.85s ease;
+}
+
 /* Orbiting sticker phase */
 .sticker-item.is-orbiting {
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25), 0 4px 10px rgba(0, 0, 0, 0.12);
 }
 
 /* ==========================================================================

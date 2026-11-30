@@ -231,36 +231,40 @@
             <!-- STICKER PACK INTERACTIVE STAGE -->
             <div class="sticker-stage-container" id="sticker-stage-container">
                 <!-- FOIL SNACK WRAPPER POUCH (RIP-TO-OPEN) -->
-                <div class="sticker-pouch" id="sticker-pouch" role="button" tabindex="0" aria-label="Rip open Albert's Toolbox Sticker Pack">
+                <div class="sticker-pouch" id="sticker-pouch" role="button" tabindex="0" aria-label="Rip open Albert's Sticker Pack">
+                    <!-- Foil Shine & Sheen Overlay -->
+                    <div class="pouch-foil-sheen" aria-hidden="true"></div>
+
                     <!-- Top tear strip with zigzag teeth cut -->
                     <div class="pouch-tear-strip" id="pouch-tear-strip">
                         <div class="pouch-crimp-zigzag top"></div>
-                        <div class="pouch-tear-header">
-                            <span class="tear-brand">ALBERT RAFAEL</span>
-                            <span class="tear-pill-tag">DEV PACK</span>
-                        </div>
-                        <div class="pouch-perforated-line">
-                            <span class="tear-scissor">✂</span>
-                            <span class="tear-guide-text">CLICK TO RIP OPEN</span>
-                            <span class="tear-arrow">→</span>
-                        </div>
+                        <div class="pouch-crimp-seal-line"></div>
+                        <div class="pouch-tear-notch" aria-hidden="true"></div>
                     </div>
+
+                    <!-- Inner silver foil lining exposed upon rip -->
+                    <div class="pouch-inner-mouth" id="pouch-inner-mouth" aria-hidden="true"></div>
 
                     <!-- Main pouch body -->
                     <div class="pouch-body" id="pouch-body">
-                        <div class="pouch-foil-shine"></div>
+                        <!-- Top Brand (clean lowercase like eddy) -->
+                        <div class="pouch-brand">albert</div>
+
+                        <!-- Mascot Eyes (two vertical black pill eyes) -->
                         <div class="pouch-mascot-eyes" aria-hidden="true">
                             <span class="pouch-eye left"></span>
                             <span class="pouch-eye right"></span>
                         </div>
-                        <h3 class="pouch-title">TOOLBOX</h3>
-                        <div class="pouch-tagline">18 Coded Vinyl Tech Stickers</div>
+
+                        <!-- Bottom Footer Info -->
                         <div class="pouch-footer-bar">
-                            <span class="pouch-badge">PRODUCTION READY</span>
-                            <span class="pouch-count">CORE STACK</span>
+                            <span class="pouch-pack-label">sticker pack</span>
+                            <span class="pouch-count-label">18 stickers</span>
                         </div>
+
+                        <!-- Bottom crimp and zigzag teeth cut -->
+                        <div class="pouch-crimp-seal-line bottom-seal"></div>
                         <div class="pouch-crimp-zigzag bottom"></div>
-                        <div class="pouch-hover-hint">✦ CLICK TO RIP OPEN ✦</div>
                     </div>
                 </div>
 

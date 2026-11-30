@@ -675,7 +675,43 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
         };
     };
 
-    // Helper: Rip & Burst stickers with 3D orbit choreography around pouch
+    // Helper: Spawn micro-confetti particles on rip
+    const spawnPouchConfetti = (originX, originY) => {
+        const colors = ['#00e5ff', '#ff2a85', '#ffeb3b', '#00e676', '#b388ff', '#ff9100', '#ffffff'];
+        const count = 30;
+
+        for (let i = 0; i < count; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'pouch-confetti-dot';
+            dot.style.backgroundColor = colors[i % colors.length];
+            dot.style.left = `${originX}%`;
+            dot.style.top = `${originY}%`;
+            dot.style.opacity = '1';
+            dot.style.transform = 'translate(-50%, -50%) scale(0.3)';
+            stageContainer.appendChild(dot);
+
+            const angle = (2 * Math.PI * i) / count + (Math.random() - 0.5) * 0.45;
+            const dist = 50 + Math.random() * 150;
+            const dx = Math.cos(angle) * dist;
+            const dy = Math.sin(angle) * dist - (35 + Math.random() * 45); // biased upwards
+            const scale = 0.5 + Math.random() * 0.8;
+
+            requestAnimationFrame(() => {
+                dot.style.transform = `translate(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px)) scale(${scale.toFixed(2)})`;
+            });
+
+            setTimeout(() => {
+                dot.style.opacity = '0';
+                dot.style.transform += ' translateY(15px)';
+            }, 550 + Math.random() * 250);
+
+            setTimeout(() => {
+                dot.remove();
+            }, 1100);
+        }
+    };
+
+    // Helper: Rip & Burst stickers with Eddy 4-phase choreography
     const ripAndBurst = () => {
         if (isPouchRipped) return;
         isPouchRipped = true;
@@ -688,68 +724,107 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
             pouch.classList.add('is-ripped');
             playground.classList.remove('is-sealed');
 
+            // Spawn micro-confetti at pouch mouth
+            spawnPouchConfetti(50, 40);
+
             const isMobile = window.innerWidth <= 700;
             const pRect = playground.getBoundingClientRect();
             const w = pRect.width || 1000;
             const h = pRect.height || 600;
 
-            const rx = isMobile ? Math.min(135, w * 0.38) : Math.min(380, w * 0.35);
-            const ry = isMobile ? Math.min(200, h * 0.30) : Math.min(170, h * 0.26);
+            // Saturn ring ellipse axes & diagonal tilt (-18.5 deg)
+            const rx = isMobile ? Math.min(140, w * 0.40) : Math.min(390, w * 0.36);
+            const ry = isMobile ? Math.min(110, h * 0.22) : Math.min(135, h * 0.23);
+            const tiltAngle = -0.32; // ~-18.3 degrees in radians
+            const cosT = Math.cos(tiltAngle);
+            const sinT = Math.sin(tiltAngle);
 
-            // Phase 1: Erupt from top of pouch and form orbital ring surrounding the pack
-            stickers.forEach((stk, idx) => {
-                const theta0 = (2 * Math.PI * idx) / stickers.length - Math.PI / 2;
-                const ox = 50 + (rx * Math.cos(theta0) / w) * 100;
-                const oy = 50 + (ry * Math.sin(theta0) / h) * 100;
+            const calcTiltedOrbit = (theta) => {
+                const ex = rx * Math.cos(theta);
+                const ey = ry * Math.sin(theta);
+                const tx = ex * cosT - ey * sinT;
+                const ty = ex * sinT + ey * cosT;
+                return {
+                    x: 50 + (tx / w) * 100,
+                    y: 50 + (ty / h) * 100,
+                    isFront: Math.sin(theta) >= -0.15
+                };
+            };
 
-                const isFront = Math.sin(theta0) >= 0;
-                const orbitZ = isFront ? 35 : 15;
-                const orbitScale = isFront ? 1.05 : 0.88;
-                const orbitRot = Math.round(Math.cos(theta0) * 12) + 'deg';
-
-                // Initial position inside top opening of pouch
+            // Set initial hidden position inside torn mouth
+            stickers.forEach((stk) => {
                 stk.style.left = '50%';
-                stk.style.top = '44%';
-                stk.style.transform = 'translate(-50%, -50%) scale(0.15) rotate(0deg)';
+                stk.style.top = '40%';
+                stk.style.transform = 'translate(-50%, -50%) scale(0.18) rotate(0deg)';
                 stk.style.opacity = '0';
-                stk.style.zIndex = orbitZ;
+                stk.style.zIndex = 35;
                 stk.style.transition = 'none';
-
-                // Force layout reflow
-                void stk.offsetWidth;
-
-                // Staggered flight into orbit surrounding the pouch
-                const ejectDelay = 20 + idx * 24;
-                setTimeout(() => {
-                    stk.classList.add('is-orbiting');
-                    stk.style.transition = 'left 0.7s cubic-bezier(0.18, 1.15, 0.32, 1), top 0.7s cubic-bezier(0.18, 1.15, 0.32, 1), transform 0.65s ease, opacity 0.35s ease';
-                    stk.style.left = `${ox.toFixed(2)}%`;
-                    stk.style.top = `${oy.toFixed(2)}%`;
-                    stk.style.transform = `translate(-50%, -50%) scale(${orbitScale}) rotate(${orbitRot})`;
-                    stk.style.opacity = '1';
-                }, ejectDelay);
             });
 
-            // Phase 2: Orbital swirl revolution around the pouch
+            // Force layout reflow
+            void playground.offsetWidth;
+
+            // Phase 1: Upward Fountain Eruption (Popcorn/Fireworks burst out of top mouth)
+            stickers.forEach((stk, idx) => {
+                const fountainDelay = 15 + idx * 18;
+                const apexJitterX = (Math.random() - 0.5) * 14;
+                const apexY = 18 + (idx / stickers.length) * 8 + (Math.random() - 0.5) * 4;
+                const apexRot = Math.round((Math.random() - 0.5) * 28) + 'deg';
+                const apexScale = (0.88 + Math.random() * 0.2).toFixed(2);
+
+                setTimeout(() => {
+                    stk.style.transition = 'left 0.42s cubic-bezier(0.18, 0.95, 0.32, 1), top 0.42s cubic-bezier(0.18, 0.95, 0.32, 1), transform 0.42s cubic-bezier(0.18, 0.95, 0.32, 1), opacity 0.22s ease';
+                    stk.style.left = `${(50 + apexJitterX).toFixed(2)}%`;
+                    stk.style.top = `${apexY.toFixed(2)}%`;
+                    stk.style.transform = `translate(-50%, -50%) scale(${apexScale}) rotate(${apexRot})`;
+                    stk.style.opacity = '1';
+                }, fountainDelay);
+            });
+
+            // Phase 2: Tilted 3D Orbit Swirl (Saturn Ring around leaning pouch)
+            setTimeout(() => {
+                pouch.classList.add('is-leaning');
+
+                stickers.forEach((stk, idx) => {
+                    const theta0 = (2 * Math.PI * idx) / stickers.length - Math.PI / 2;
+                    const pos0 = calcTiltedOrbit(theta0);
+
+                    const orbitZ = pos0.isFront ? 40 : 15;
+                    const orbitScale = pos0.isFront ? 1.14 : 0.74;
+                    const orbitOpacity = pos0.isFront ? 1 : 0.85;
+                    const orbitRot = Math.round(Math.cos(theta0) * 16) + 'deg';
+
+                    stk.classList.add('is-orbiting');
+                    stk.style.zIndex = orbitZ;
+                    stk.style.transition = 'left 0.65s cubic-bezier(0.2, 0.9, 0.3, 1), top 0.65s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.65s ease, opacity 0.4s ease';
+                    stk.style.left = `${pos0.x.toFixed(2)}%`;
+                    stk.style.top = `${pos0.y.toFixed(2)}%`;
+                    stk.style.transform = `translate(-50%, -50%) scale(${orbitScale}) rotate(${orbitRot})`;
+                    stk.style.opacity = `${orbitOpacity}`;
+                });
+            }, 680);
+
+            // Phase 2B: Orbit Revolution around pouch
             setTimeout(() => {
                 stickers.forEach((stk, idx) => {
-                    const theta1 = (2 * Math.PI * idx) / stickers.length - Math.PI / 2 + 0.55;
-                    const ox1 = 50 + (rx * Math.cos(theta1) / w) * 100;
-                    const oy1 = 50 + (ry * Math.sin(theta1) / h) * 100;
+                    const theta1 = (2 * Math.PI * idx) / stickers.length - Math.PI / 2 + 0.68;
+                    const pos1 = calcTiltedOrbit(theta1);
 
-                    const isFront = Math.sin(theta1) >= 0;
-                    stk.style.zIndex = isFront ? 35 : 15;
-                    const orbitScale = isFront ? 1.05 : 0.88;
-                    const orbitRot = Math.round(Math.cos(theta1) * 14) + 'deg';
+                    const orbitZ = pos1.isFront ? 40 : 15;
+                    const orbitScale = pos1.isFront ? 1.14 : 0.74;
+                    const orbitOpacity = pos1.isFront ? 1 : 0.85;
+                    const orbitRot = Math.round(Math.cos(theta1) * 18) + 'deg';
 
-                    stk.style.transition = 'left 0.85s cubic-bezier(0.25, 0.1, 0.25, 1), top 0.85s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.85s ease';
-                    stk.style.left = `${ox1.toFixed(2)}%`;
-                    stk.style.top = `${oy1.toFixed(2)}%`;
+                    stk.style.zIndex = orbitZ;
+                    stk.style.transition = 'left 0.8s cubic-bezier(0.25, 0.1, 0.25, 1), top 0.8s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.8s ease, opacity 0.35s ease';
+                    stk.style.left = `${pos1.x.toFixed(2)}%`;
+                    stk.style.top = `${pos1.y.toFixed(2)}%`;
                     stk.style.transform = `translate(-50%, -50%) scale(${orbitScale}) rotate(${orbitRot})`;
+                    stk.style.opacity = `${orbitOpacity}`;
                 });
-            }, 950);
+            }, 1250);
 
-            // Phase 3: Pouch dissolves & stickers disperse outward across the board
+            // Phase 3: Pouch dissolves & stickers shockwave disperse outward across the board
             setTimeout(() => {
                 pouch.classList.add('is-dissolving');
 
@@ -759,27 +834,28 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
 
                     stk.classList.remove('is-orbiting');
                     stk.style.zIndex = 10;
+                    stk.style.opacity = '1';
                     stk.style.transition = 'left 0.85s cubic-bezier(0.18, 1.25, 0.35, 1), top 0.85s cubic-bezier(0.18, 1.25, 0.35, 1), transform 0.75s cubic-bezier(0.18, 1.25, 0.35, 1)';
                     stk.style.left = pos.x;
                     stk.style.top = pos.y;
                     stk.style.transform = `translate(-50%, -50%) scale(1) rotate(${rot})`;
                 });
-            }, 1850);
+            }, 1950);
 
-            // Phase 4: Finalize & clean up transitions
+            // Phase 4: Finalize & enable snappy interaction
             setTimeout(() => {
                 pouch.classList.add('is-hidden');
                 stickers.forEach((stk) => {
                     stk.style.transition = 'transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.25s ease, opacity 0.3s ease, filter 0.3s ease';
                 });
-            }, 2750);
-        }, 320);
+            }, 2850);
+        }, 300);
     };
 
     // Helper: Pack stickers back into the pouch
     const packUp = () => {
         isPouchRipped = false;
-        pouch.classList.remove('is-hidden', 'is-ripped', 'is-shaking', 'is-dissolving');
+        pouch.classList.remove('is-hidden', 'is-ripped', 'is-shaking', 'is-dissolving', 'is-leaning');
         pouch.style.display = 'flex';
 
         stickers.forEach((stk) => {
