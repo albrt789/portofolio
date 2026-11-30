@@ -429,16 +429,229 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
     }
 
     // ==========================================================================
-    // 6. TOUCH SUPPORT FOR PROJECT FAN-OUT PREVIEWS ON MOBILE
+    // 6. GROKIPEDIA-INSPIRED 3D BOOKSHELF CONTROLLER
     // ==========================================================================
-    const projectRows = document.querySelectorAll('.project-row');
-    projectRows.forEach(row => {
-        row.addEventListener('click', (e) => {
-            if (e.target.closest('a')) return;
-            projectRows.forEach(r => { if (r !== row) r.classList.remove('active'); });
-            row.classList.toggle('active');
+    (() => {
+        const bookshelfContainer = document.getElementById('bookshelf-container');
+        const shelfBooks = document.querySelectorAll('.shelf-book');
+        const btnPrev = document.getElementById('btn-prev-book');
+        const btnNext = document.getElementById('btn-next-book');
+        const indexIndicator = document.getElementById('shelf-index-indicator');
+        const btnPutBack = document.getElementById('btn-shelf-putback');
+
+        const elNum = document.getElementById('detail-number');
+        const elTitle = document.getElementById('detail-title');
+        const elSeason = document.getElementById('detail-season');
+        const elSummary = document.getElementById('detail-summary');
+        const elTags = document.getElementById('detail-tags');
+        const linkDemo = document.getElementById('detail-link-demo');
+        const linkGithub = document.getElementById('detail-link-github');
+
+        if (!bookshelfContainer || shelfBooks.length === 0) return;
+
+        const booksData = [
+            {
+                id: 'filmfinder',
+                num: '01',
+                title: 'Film Finder',
+                season: 'Summer 2026',
+                summary: 'A movie recommendation engine built with Python, Flask, and Pandas. Utilizes TF-IDF vectorization and cosine similarity to discover shared plot themes and suggest films, integrated with TMDB API and hosted on Vercel.',
+                tags: ['Python', 'Flask', 'Pandas', 'TMDB API', 'Vercel', 'Cosine Similarity'],
+                demoUrl: 'https://film-finder-navy.vercel.app/',
+                githubUrl: 'https://github.com/albrt789/film-finder'
+            },
+            {
+                id: 'fountain',
+                num: '02',
+                title: 'Fountain Hide',
+                season: 'Aug 2026',
+                summary: 'A modern, responsive company profile and landing page for Fountain Hide coffee shop in Depok. Features interactive categorized food & brew menus, customer guestbook note submissions, table reservation flows, and photo lightboxes.',
+                tags: ['HTML5', 'CSS3', 'JavaScript', 'Vercel', 'Company Profile', 'Reservations'],
+                demoUrl: 'https://fountain-olive.vercel.app/',
+                githubUrl: 'https://github.com/albrt789/company-profile-fountain'
+            },
+            {
+                id: 'suap',
+                num: '03',
+                title: 'SUAP. Ordering',
+                season: 'Oct 2026',
+                summary: 'An end-to-end dine-in QR ordering system built with Laravel 11, Blade, and MySQL on Laragon. Features table-specific QR ordering, real-time Kitchen Display System (KDS), tent card generator, and integrated Groq AI for allergen inquiries.',
+                tags: ['PHP 8.3', 'Laravel 11', 'Blade', 'MySQL', 'Laragon', 'Groq AI', 'KDS'],
+                demoUrl: null,
+                githubUrl: 'https://github.com/albrt789/smart-ordering'
+            },
+            {
+                id: 'lanyard',
+                num: '04',
+                title: 'Verlet Lanyard',
+                season: 'Fall 2026',
+                summary: 'Interactive 3D rigid body lanyard badge simulation built using Three.js and Rapier3D physics. Features realistic cloth/strap dynamics, mouse force physics dragging, and zero-distortion texture wrapping.',
+                tags: ['Three.js', 'Rapier3D', 'WebGL', 'Physics Engine', 'Interactive 3D'],
+                demoUrl: '#home',
+                githubUrl: 'https://github.com/albrt789/portofolio'
+            },
+            {
+                id: 'stickerpack',
+                num: '05',
+                title: 'Eddy Sticker Pack',
+                season: 'Winter 2026',
+                summary: 'An interactive foil snack wrapper simulation that rips open with physics-based 3D tilted Saturn ring orbit and shockwave dispersion. Features draggable vinyl die-cut stickers and category filtering.',
+                tags: ['Physics Motion', '3D Orbit Swirl', 'Foil Wrapper', 'CSS 3D', 'Interactive UI'],
+                demoUrl: '#skills',
+                githubUrl: 'https://github.com/albrt789/portofolio'
+            },
+            {
+                id: 'preloader',
+                num: '06',
+                title: 'Kinetic Preloader',
+                season: 'Winter 2026',
+                summary: 'Typographic sound engine and morphing startup sequence. Fast kinetic letter scramble that merges and fuses into a clean greeting badge accompanied by procedural Web Audio API synth tones.',
+                tags: ['Web Audio API', 'Kinetic Typography', 'CSS Animations', 'Morphing UI'],
+                demoUrl: '#home',
+                githubUrl: 'https://github.com/albrt789/portofolio'
+            }
+        ];
+
+        let activeIndex = 0;
+        let isShelved = false;
+
+        const updateDetails = (idx) => {
+            const data = booksData[idx] || booksData[0];
+            if (elNum) elNum.textContent = data.num;
+            if (elTitle) elTitle.textContent = data.title;
+            if (elSeason) elSeason.textContent = data.season;
+            if (elSummary) elSummary.textContent = data.summary;
+
+            if (indexIndicator) {
+                indexIndicator.textContent = `${data.num} / 0${Math.min(9, booksData.length)}`;
+            }
+
+            if (elTags) {
+                elTags.innerHTML = data.tags.map(t => `<span class="detail-tag">${t}</span>`).join('');
+            }
+
+            if (linkDemo) {
+                if (data.demoUrl) {
+                    linkDemo.style.display = 'inline-flex';
+                    linkDemo.href = data.demoUrl;
+                } else {
+                    linkDemo.style.display = 'none';
+                }
+            }
+
+            if (linkGithub) {
+                if (data.githubUrl) {
+                    linkGithub.style.display = 'inline-flex';
+                    linkGithub.href = data.githubUrl;
+                } else {
+                    linkGithub.style.display = 'none';
+                }
+            }
+
+            if (btnPutBack) {
+                btnPutBack.textContent = 'Put Back ✕';
+            }
+        };
+
+        const setActiveBook = (idx, smoothScroll = true) => {
+            isShelved = false;
+            activeIndex = ((idx % shelfBooks.length) + shelfBooks.length) % shelfBooks.length;
+
+            shelfBooks.forEach((book, i) => {
+                if (i === activeIndex) {
+                    book.classList.add('is-active');
+                    book.setAttribute('aria-expanded', 'true');
+                } else {
+                    book.classList.remove('is-active');
+                    book.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            updateDetails(activeIndex);
+
+            // Center active book horizontally in shelf
+            if (smoothScroll && shelfBooks[activeIndex]) {
+                const targetBook = shelfBooks[activeIndex];
+                const containerRect = bookshelfContainer.getBoundingClientRect();
+                const bookRect = targetBook.getBoundingClientRect();
+                const scrollLeftTarget = bookshelfContainer.scrollLeft + (bookRect.left - containerRect.left) - (containerRect.width / 2) + (bookRect.width / 2);
+
+                bookshelfContainer.scrollTo({
+                    left: Math.max(0, scrollLeftTarget),
+                    behavior: 'smooth'
+                });
+            }
+        };
+
+        const putBackAll = () => {
+            isShelved = true;
+            shelfBooks.forEach((book) => {
+                book.classList.remove('is-active');
+                book.setAttribute('aria-expanded', 'false');
+            });
+
+            if (elNum) elNum.textContent = '--';
+            if (elTitle) elTitle.textContent = "Albert's Bookshelf";
+            if (elSeason) elSeason.textContent = 'Archive View';
+            if (elSummary) elSummary.textContent = 'All volumes are filed on the shelf. Select any spine or click next/previous to draw out a book and read the case study.';
+            if (indexIndicator) indexIndicator.textContent = 'SHELF';
+            if (linkDemo) linkDemo.style.display = 'none';
+            if (linkGithub) linkGithub.style.display = 'none';
+            if (btnPutBack) btnPutBack.textContent = 'Draw 01 ↗';
+        };
+
+        // Click on individual books
+        shelfBooks.forEach((book, idx) => {
+            book.addEventListener('click', () => {
+                if (book.classList.contains('is-active')) {
+                    // Clicking open book again or links
+                    return;
+                }
+                setActiveBook(idx);
+            });
+
+            book.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveBook(idx);
+                }
+            });
         });
-    });
+
+        // Navigation controls
+        if (btnPrev) {
+            btnPrev.addEventListener('click', () => {
+                if (isShelved) {
+                    setActiveBook(0);
+                } else {
+                    setActiveBook(activeIndex - 1);
+                }
+            });
+        }
+
+        if (btnNext) {
+            btnNext.addEventListener('click', () => {
+                if (isShelved) {
+                    setActiveBook(0);
+                } else {
+                    setActiveBook(activeIndex + 1);
+                }
+            });
+        }
+
+        if (btnPutBack) {
+            btnPutBack.addEventListener('click', () => {
+                if (isShelved) {
+                    setActiveBook(activeIndex);
+                } else {
+                    putBackAll();
+                }
+            });
+        }
+
+        // Initialize with Book 01 open
+        setActiveBook(0, false);
+    })();
 
     // ==========================================================================
     // 7. CERTIFICATES ARCHIVE & IN-PAGE LIGHTBOX (STUDIO SEVEN STYLE)
