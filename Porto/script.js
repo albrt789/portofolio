@@ -1286,3 +1286,170 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
         sticker.addEventListener('pointercancel', onPointerUp);
     });
 })();
+
+// ==========================================================================
+// 8. CUSTOM EDITORIAL CURSOR (DOT + TRAILING RING)
+// ==========================================================================
+(() => {
+    const finePointerMq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    if (!finePointerMq.matches) return;
+
+    const cursorEl = document.getElementById('custom-cursor');
+    const dotAnchor = document.getElementById('cursor-dot-anchor');
+    const ringAnchor = document.getElementById('cursor-ring-anchor');
+    const labelEl = document.getElementById('cursor-label');
+
+    if (!cursorEl || !dotAnchor || !ringAnchor || !labelEl) return;
+
+    let isInitialized = false;
+    let isVisible = false;
+    let targetX = -100;
+    let targetY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let rafId = null;
+    let lastTime = performance.now();
+    let currentLabel = '';
+
+    const setCursorState = (el) => {
+        if (!el || !(el instanceof Element)) {
+            cursorEl.classList.remove('is-hover', 'has-label', 'is-text');
+            if (currentLabel !== '') {
+                currentLabel = '';
+                labelEl.textContent = '';
+            }
+            return;
+        }
+
+        // 1. Text inputs
+        if (el.closest('input:not([type="button"]):not([type="submit"]), textarea, [contenteditable="true"]')) {
+            cursorEl.classList.remove('is-hover', 'has-label');
+            cursorEl.classList.add('is-text');
+            if (currentLabel !== '') {
+                currentLabel = '';
+                labelEl.textContent = '';
+            }
+            return;
+        }
+
+        cursorEl.classList.remove('is-text');
+
+        // 2. Context-labeled targets
+        let label = '';
+        if (el.closest('.astra-item, .archive-row, .preview-deck-stack')) {
+            label = 'VIEW';
+        } else if (el.closest('.lightbox-image')) {
+            label = 'CLOSE';
+        } else if (el.closest('#lanyard-container, canvas.badge-canvas, .sticker-item')) {
+            label = 'GRAB';
+        } else if (el.closest('.sticker-pouch')) {
+            const pouch = el.closest('.sticker-pouch');
+            label = pouch && pouch.classList.contains('is-ripped') ? 'GRAB' : 'OPEN';
+        }
+
+        if (label) {
+            cursorEl.classList.remove('is-hover');
+            cursorEl.classList.add('has-label');
+            if (currentLabel !== label) {
+                currentLabel = label;
+                labelEl.textContent = label;
+            }
+            return;
+        }
+
+        cursorEl.classList.remove('has-label');
+        if (currentLabel !== '') {
+            currentLabel = '';
+            labelEl.textContent = '';
+        }
+
+        // 3. Standard interactive targets
+        if (el.closest('a, button, [role="button"], .theme-toggle, .link-pill, .social-pill, .sticker-filter-btn, .modal-arrow-btn, .astra-modal-close-btn, .drawer-close-btn, .lightbox-close-btn')) {
+            cursorEl.classList.add('is-hover');
+        } else {
+            cursorEl.classList.remove('is-hover');
+        }
+    };
+
+    const tick = (now) => {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        const alpha = 1 - Math.exp(-16 * dt);
+        ringX += (targetX - ringX) * alpha;
+        ringY += (targetY - ringY) * alpha;
+
+        const dx = Math.abs(targetX - ringX);
+        const dy = Math.abs(targetY - ringY);
+
+        if (dx < 0.05 && dy < 0.05) {
+            ringX = targetX;
+            ringY = targetY;
+            ringAnchor.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+            rafId = null;
+            return;
+        }
+
+        ringAnchor.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+        rafId = requestAnimationFrame(tick);
+    };
+
+    const ensureLoop = () => {
+        if (!rafId && isVisible) {
+            lastTime = performance.now();
+            rafId = requestAnimationFrame(tick);
+        }
+    };
+
+    const onPointerMove = (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+
+        targetX = e.clientX;
+        targetY = e.clientY;
+
+        if (!isInitialized) {
+            isInitialized = true;
+            ringX = targetX;
+            ringY = targetY;
+            document.documentElement.classList.add('has-custom-cursor');
+            ringAnchor.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+        }
+
+        if (!isVisible) {
+            isVisible = true;
+            cursorEl.classList.add('is-visible');
+        }
+
+        dotAnchor.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+        setCursorState(e.target);
+        ensureLoop();
+    };
+
+    const hideCursor = () => {
+        isVisible = false;
+        cursorEl.classList.remove('is-visible', 'is-pressed');
+        if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+    };
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerdown', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+        cursorEl.classList.add('is-pressed');
+    }, { passive: true });
+    window.addEventListener('pointerup', () => {
+        cursorEl.classList.remove('is-pressed');
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', hideCursor);
+    window.addEventListener('blur', hideCursor);
+
+    finePointerMq.addEventListener('change', (mq) => {
+        if (!mq.matches) {
+            hideCursor();
+            document.documentElement.classList.remove('has-custom-cursor');
+        }
+    });
+})();

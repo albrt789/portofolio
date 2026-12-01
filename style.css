@@ -3279,3 +3279,169 @@ body.dark .sound-loader {
         min-height: 720px;
     }
 }
+
+/* ==========================================================================
+   CUSTOM EDITORIAL CURSOR (DOT + TRAILING RING, DESKTOP FINE POINTER ONLY)
+   ========================================================================== */
+.custom-cursor {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html.has-custom-cursor,
+    html.has-custom-cursor * {
+        cursor: none !important;
+    }
+
+    html.has-custom-cursor .custom-cursor {
+        display: block;
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2147483647;
+        opacity: 0;
+        transition: opacity 0.22s ease;
+    }
+
+    html.has-custom-cursor .custom-cursor.is-visible {
+        opacity: 1;
+    }
+
+    .cursor-ring-anchor,
+    .cursor-dot-anchor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        will-change: transform;
+    }
+
+    .cursor-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #080808;
+        transform: translate(-50%, -50%) scale(1);
+        transition:
+            width 0.2s var(--ease-out),
+            height 0.2s var(--ease-out),
+            border-radius 0.2s var(--ease-out),
+            transform 0.18s var(--ease-out),
+            opacity 0.16s ease,
+            background-color 0.2s ease;
+    }
+
+    body.dark .cursor-dot {
+        background: #f5f5f7;
+    }
+
+    .cursor-ring {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(8, 8, 8, 0.36);
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: translate(-50%, -50%) scale(1);
+        transition:
+            width 0.26s var(--ease-out),
+            height 0.26s var(--ease-out),
+            border-color 0.22s ease,
+            background-color 0.22s ease,
+            transform 0.22s var(--ease-out),
+            opacity 0.2s ease,
+            box-shadow 0.22s ease;
+    }
+
+    body.dark .cursor-ring {
+        border-color: rgba(245, 245, 247, 0.44);
+    }
+
+    .cursor-label {
+        font-family: var(--font-sans);
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        line-height: 1;
+        opacity: 0;
+        transform: scale(0.75);
+        transition: opacity 0.16s ease, transform 0.2s var(--ease-out);
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    /* Hover state: interactive links, buttons, toggles */
+    .custom-cursor.is-hover .cursor-ring {
+        width: 50px;
+        height: 50px;
+        border-color: rgba(8, 8, 8, 0.68);
+        background: rgba(8, 8, 8, 0.06);
+    }
+
+    body.dark .custom-cursor.is-hover .cursor-ring {
+        border-color: rgba(245, 245, 247, 0.78);
+        background: rgba(245, 245, 247, 0.09);
+    }
+
+    .custom-cursor.is-hover .cursor-dot {
+        transform: translate(-50%, -50%) scale(0.65);
+    }
+
+    /* Context label pill state: VIEW / GRAB / OPEN */
+    .custom-cursor.has-label .cursor-ring {
+        width: 62px;
+        height: 62px;
+        border-color: rgba(255, 255, 255, 0.24);
+        background: #080808;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    body.dark .custom-cursor.has-label .cursor-ring {
+        border-color: rgba(0, 0, 0, 0.14);
+        background: #f5f5f7;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .custom-cursor.has-label .cursor-label {
+        opacity: 1;
+        transform: scale(1);
+        color: #fafafa;
+    }
+
+    body.dark .custom-cursor.has-label .cursor-label {
+        color: #090a0c;
+    }
+
+    .custom-cursor.has-label .cursor-dot {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+    }
+
+    /* Text input state: sleek vertical I-beam */
+    .custom-cursor.is-text .cursor-dot {
+        width: 2px;
+        height: 20px;
+        border-radius: 2px;
+    }
+
+    .custom-cursor.is-text .cursor-ring {
+        opacity: 0.24;
+        transform: translate(-50%, -50%) scale(0.65);
+    }
+
+    /* Active press feedback */
+    .custom-cursor.is-pressed .cursor-dot {
+        transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    .custom-cursor.is-pressed .cursor-ring {
+        transform: translate(-50%, -50%) scale(0.84);
+    }
+
+    .custom-cursor.has-label.is-pressed .cursor-ring {
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+}
