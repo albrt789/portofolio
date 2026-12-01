@@ -37,6 +37,7 @@
 }
 
 :root {
+    color-scheme: light;
     --bg: #fafafa;
     --surface: #ffffff;
     --text: #080808;
@@ -52,6 +53,7 @@
 }
 
 body.dark {
+    color-scheme: dark;
     --bg: #090a0c;
     --surface: #121316;
     --text: #f5f5f7;
@@ -2506,6 +2508,7 @@ body.dark .deck-active-card {
 .cert-lightbox-dialog {
     border: none;
     background: transparent;
+    color: var(--text);
     width: 100vw;
     max-width: none;
     height: 100vh;
@@ -2741,6 +2744,7 @@ body.dark .deck-active-card {
 .about-dialog {
     border: none;
     background: transparent;
+    color: var(--text);
     width: 100vw;
     max-width: none;
     height: 100vh;
@@ -2767,6 +2771,7 @@ body.dark .deck-active-card {
     width: min(520px, 100vw);
     height: 100%;
     background: var(--surface);
+    color: var(--text);
     border-left: 1px solid var(--border);
     box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
     display: flex;
@@ -2775,7 +2780,7 @@ body.dark .deck-active-card {
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     transform: translateX(100%);
-    transition: transform 0.45s var(--ease-out);
+    transition: transform 0.45s var(--ease-out), background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
     will-change: transform;
 }
 
@@ -2809,6 +2814,8 @@ body.dark .deck-active-card {
     position: sticky;
     top: 0;
     background: var(--surface);
+    color: var(--text);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
     z-index: 10;
 }
 
@@ -2816,6 +2823,8 @@ body.dark .deck-active-card {
     font-family: var(--font-serif);
     font-size: 28px;
     font-weight: 400;
+    color: var(--text);
+    transition: color 0.3s ease;
 }
 
 .drawer-close-btn {
