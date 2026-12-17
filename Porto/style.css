@@ -676,14 +676,18 @@ body:not(.dark) .astra-table-surface {
     transform: rotate(-0.9deg);
 }
 
-/* Row 2: 2 items centered (starts at col 2 and 4, each spans 2 of 6 columns) */
+/* Row 2: 3 items (each spans 2 of 6 columns) */
 .astra-item[data-index="3"] {
-    grid-column: 2 / span 2;
+    grid-column: span 2;
     transform: rotate(1.2deg) translateY(3px);
 }
 .astra-item[data-index="4"] {
-    grid-column: 4 / span 2;
+    grid-column: span 2;
     transform: rotate(-1.4deg) translateY(2px);
+}
+.astra-item[data-index="5"] {
+    grid-column: span 2;
+    transform: rotate(1.1deg) translateY(4px);
 }
 
 .astra-item:hover {
@@ -1273,15 +1277,10 @@ body:not(.dark) .hint-icon {
     .astra-item[data-index="0"],
     .astra-item[data-index="1"],
     .astra-item[data-index="2"],
-    .astra-item[data-index="3"] {
+    .astra-item[data-index="3"],
+    .astra-item[data-index="4"],
+    .astra-item[data-index="5"] {
         grid-column: span 1;
-    }
-
-    .astra-item[data-index="4"] {
-        grid-column: 1 / -1;
-        max-width: 440px;
-        margin: 0 auto;
-        width: 100%;
     }
 }
 
@@ -1296,7 +1295,8 @@ body:not(.dark) .hint-icon {
     .astra-item[data-index="1"],
     .astra-item[data-index="2"],
     .astra-item[data-index="3"],
-    .astra-item[data-index="4"] {
+    .astra-item[data-index="4"],
+    .astra-item[data-index="5"] {
         grid-column: auto;
         max-width: 100%;
         margin: 0;

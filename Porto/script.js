@@ -461,7 +461,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
             {
                 id: 'supernata',
                 num: '01',
-                indexStr: '01 / 05',
+                indexStr: '01 / 06',
                 title: 'Supernata 3D',
                 subtitle: '3D parametric custom furniture studio & real-time modular configurator',
                 creator: 'Albert Rafael Sinaga (Lead Full-Stack & 3D Dev)',
@@ -478,7 +478,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
             {
                 id: 'filmfinder',
                 num: '02',
-                indexStr: '02 / 05',
+                indexStr: '02 / 06',
                 title: 'Film Finder',
                 subtitle: 'A movie recommendation engine, open to shared plot themes',
                 creator: 'Albert Rafael Sinaga (Lead Engineer)',
@@ -495,7 +495,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
             {
                 id: 'fountain',
                 num: '03',
-                indexStr: '03 / 05',
+                indexStr: '03 / 06',
                 title: 'Fountain Hide',
                 subtitle: 'Artisan coffee profile, interactive reserve & guestbook experience',
                 creator: 'Albert Rafael Sinaga (Frontend Architect)',
@@ -512,7 +512,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
             {
                 id: 'suap',
                 num: '04',
-                indexStr: '04 / 05',
+                indexStr: '04 / 06',
                 title: 'SUAP. Ordering',
                 subtitle: 'Smart QR dine-in ecosystem, real-time KDS & Groq AI assistant',
                 creator: 'Albert Rafael Sinaga (Full-Stack Developer)',
@@ -529,7 +529,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
             {
                 id: 'zentix',
                 num: '05',
-                indexStr: '05 / 05',
+                indexStr: '05 / 06',
                 title: 'Zentix OS',
                 subtitle: 'Virtual autonomous desktop OS & multimodal AI workstation assistant',
                 creator: 'Albert Rafael Sinaga (Lead AI & Systems Engineer)',
@@ -542,6 +542,23 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
                 isLabArt: false,
                 demoUrl: null,
                 githubUrl: 'https://github.com/albrt789/zentix'
+            },
+            {
+                id: 'pio',
+                num: '06',
+                indexStr: '06 / 06',
+                title: 'PIO DISPORA Bogor',
+                subtitle: 'Official Sports Information Center & analytics portal for Kabupaten Bogor',
+                creator: 'Albert Rafael Sinaga (Full-Stack Web Developer)',
+                date: 'Late 2026',
+                publisher: 'Dispora Pemerintah Kabupaten Bogor',
+                format: 'Government Data Portal & Dashboard',
+                language: 'PHP, Laravel, Vite, Tailwind CSS',
+                desc: 'Official Pusat Informasi Olahraga (PIO) portal for the Department of Youth and Sports (Dispora) of Bogor Regency. Features an integrated catalog of Festival Olahraga, Olahraga Wisata, and Olahraga Tantangan, participant vs quota analytics charts, and an administrative management dashboard.',
+                img: 'assets/previews/pio-showcase.jpg',
+                isLabArt: false,
+                demoUrl: 'https://dispora.bogorkab.go.id/pio/',
+                githubUrl: null
             }
         ];
 
