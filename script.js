@@ -558,7 +558,7 @@ import { createBadgeScene } from './assets/badge/badge-scene.js';
                 img: 'assets/previews/pio-showcase.jpg',
                 isLabArt: false,
                 demoUrl: 'https://dispora.bogorkab.go.id/pio/',
-                githubUrl: null
+                githubUrl: 'https://github.com/albrt789/PIO'
             }
         ];
 
